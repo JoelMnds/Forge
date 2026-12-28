@@ -1,0 +1,2945 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Forge">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="Forge : ton programme de musculation et le suivi de tes séances.">
+<meta name="referrer" content="no-referrer">
+<title>Forge</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+/* Forge — apparence inspirée d'iOS 26-27 : système de l'iPhone, contenu opaque et lisible, commandes flottantes */
+:root {
+  color-scheme: light dark;
+  --police: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
+  --police-chiffres: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
+  --fond: #f2f2f7;
+  --surface: #ffffff;
+  --surface-2: #f2f2f7;
+  --feuille: #f2f2f7;
+  --remplissage: rgba(118, 118, 128, 0.12);
+  --remplissage-fort: rgba(118, 118, 128, 0.22);
+  --texte: #000000;
+  --texte-2: #636366;
+  --texte-3: #a1a1a6;
+  --separateur: rgba(60, 60, 67, 0.17);
+  --teinte: #007aff;
+  --teinte-texte: #0066d6;
+  --bouton: #0071e3;
+  --sur-bouton: #ffffff;
+  --ok: #34c759;
+  --ok-texte: #1a7f37;
+  --alerte: #ff9500;
+  --alerte-texte: #b25000;
+  --danger: #ff3b30;
+  --danger-texte: #d70015;
+  --or: #ff9f0a;
+  --segment: #ffffff;
+  --verre: rgba(249, 249, 251, 0.88);
+  --verre-bord: rgba(0, 0, 0, 0.07);
+  --ombre-flottante: 0 12px 32px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.06);
+  --rayon: 18px;
+  --haut: env(safe-area-inset-top, 0px);
+  --bas: env(safe-area-inset-bottom, 0px);
+  /* Tailles de texte : suivent la taille de texte réglée dans l'iPhone (17 px par défaut) */
+  --base: clamp(15px, 1rem, 23px);
+  --t-titre: calc(var(--base) * 2);
+  --t-hero: calc(var(--base) * 1.65);
+  --t-section: calc(var(--base) * 1.3);
+  --t-titre3: calc(var(--base) * 1.18);
+  --t-corps: var(--base);
+  --t-sous: calc(var(--base) * 0.882);
+  --t-note: calc(var(--base) * 0.765);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #000000;
+    --surface: #1c1c1e;
+    --surface-2: #2c2c2e;
+    --feuille: #1c1c1e;
+    --remplissage: rgba(118, 118, 128, 0.24);
+    --remplissage-fort: rgba(118, 118, 128, 0.36);
+    --texte: #ffffff;
+    --texte-2: #aeaeb2;
+    --texte-3: #6e6e73;
+    --separateur: rgba(84, 84, 88, 0.6);
+    --teinte: #0a84ff;
+    --teinte-texte: #409cff;
+    --ok: #30d158;
+    --ok-texte: #30d158;
+    --alerte: #ff9f0a;
+    --alerte-texte: #ffb340;
+    --danger: #ff453a;
+    --danger-texte: #ff6961;
+    --segment: #636366;
+    --verre: rgba(24, 24, 26, 0.86);
+    --verre-bord: rgba(255, 255, 255, 0.1);
+    --ombre-flottante: 0 12px 32px rgba(0, 0, 0, 0.5);
+  }
+  .feuille .carte { background: #2c2c2e; }
+}
+@media (prefers-contrast: more) {
+  :root { --texte-2: #3a3a3c; --separateur: rgba(60, 60, 67, 0.36); --verre: rgba(255, 255, 255, 0.97); }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root { --texte-2: #d1d1d6; --separateur: rgba(120, 120, 128, 0.8); --verre: rgba(28, 28, 30, 0.98); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root { --verre: var(--surface); }
+}
+
+* { box-sizing: border-box; }
+html { font-size: 17px; font: -apple-system-body; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: var(--police);
+  font-size: var(--t-corps);
+  line-height: 1.38;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+svg { display: block; flex: none; }
+.cache { display: none; }
+.centre { text-align: center; }
+
+.ecran {
+  max-width: 560px;
+  margin-inline: auto;
+  padding: calc(var(--haut) + 10px) 16px calc(var(--bas) + 112px);
+}
+.ecran.plein { padding-block-end: calc(var(--bas) + 40px); }
+.ecran.avec-barre { padding-block-end: calc(var(--bas) + 250px); }
+
+/* ---------- Typographie ---------- */
+h1, h2, h3 { margin: 0; line-height: 1.15; }
+h1 { font-size: var(--t-titre); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: var(--t-section); font-weight: 700; }
+h3 { font-size: var(--t-corps); font-weight: 600; margin-block-end: 6px; }
+p { margin: 6px 0; }
+strong { font-weight: 600; }
+.sous { color: var(--texte-2); font-size: var(--t-sous); margin: 4px 0 0; }
+.sur { color: var(--texte-2); font-size: var(--t-sous); font-weight: 600; margin: 0 0 2px; }
+.petit { font-size: var(--t-sous); color: var(--texte-2); margin: 0 0 10px; line-height: 1.4; }
+.discret { opacity: 0.85; }
+.pied { font-size: var(--t-note); color: var(--texte-2); margin: -4px 16px 22px; line-height: 1.4; }
+p.ok { display: flex; align-items: center; gap: 8px; color: var(--ok-texte); font-weight: 600; font-size: var(--t-sous); margin: -10px 16px 18px; }
+p.ok svg { width: 18px; height: 18px; stroke-width: 3; }
+
+/* ---------- En-têtes ---------- */
+.tete { margin: 6px 0 18px; }
+.tete-ligne { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.tete-texte { min-width: 0; }
+.retour {
+  display: inline-flex; align-items: center; gap: 2px; border: 0; background: none; padding: 0; margin: 0 0 6px -6px;
+  min-height: 44px; color: var(--teinte-texte); font-size: 17px;
+}
+.retour svg { width: 24px; height: 24px; stroke-width: 2.4; }
+.bouton-rond {
+  width: 44px; height: 44px; border-radius: 50%; border: 0; padding: 0; flex: none;
+  display: inline-grid; place-items: center; background: var(--surface); color: var(--texte);
+}
+.bouton-rond svg { width: 24px; height: 24px; }
+.bouton-rond.petit { width: 32px; height: 32px; background: var(--remplissage); color: var(--texte-2); }
+.bouton-rond.petit svg { width: 15px; height: 15px; stroke-width: 2.8; }
+.titre-section { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 28px 4px 10px; }
+.titre-section > span { color: var(--texte-2); font-size: var(--t-sous); white-space: nowrap; }
+
+/* ---------- Cartes et listes ---------- */
+.carte { background: var(--surface); border-radius: var(--rayon); padding: 16px; margin-block-end: 12px; }
+.carte > :first-child { margin-block-start: 0; }
+.carte > :last-child { margin-block-end: 0; }
+.carte.groupe { padding: 0; overflow: hidden; }
+.carte.espace { margin-block-start: 28px; }
+.carte.hero { padding: 18px 16px 16px; }
+.hero h2 { font-size: var(--t-hero); letter-spacing: -0.01em; margin: 2px 0 4px; }
+.titre-seance { font-size: var(--t-corps); margin: 0; }
+.note { font-size: var(--t-sous); color: var(--texte-2); margin: 6px 0 0; }
+.meta-ico { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--texte-2); font-size: var(--t-sous); margin: 12px 0 0; }
+.meta-ico span { display: inline-flex; align-items: center; gap: 6px; }
+.meta-ico svg { width: 17px; height: 17px; }
+.en-direct { display: flex; align-items: center; gap: 8px; color: var(--ok-texte); font-weight: 600; font-size: var(--t-sous); margin: 0 0 2px; }
+.en-direct i { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); animation: pouls 1.6s ease-in-out infinite; }
+@keyframes pouls { 50% { opacity: 0.35; } }
+
+.ligne, .ligne-hist, .ligne-choix, .ligne-nav {
+  position: relative; display: flex; align-items: center; gap: 12px; width: 100%;
+  min-height: 52px; padding: 11px 16px; border: 0; background: transparent; text-align: start; color: inherit; font-size: var(--t-corps);
+}
+.groupe > :is(.ligne, .ligne-hist, .ligne-choix) + :is(.ligne, .ligne-hist, .ligne-choix)::before, .groupe > li + li > .ligne-choix::before, .lignes > .ligne + .ligne::before {
+  content: ""; position: absolute; top: 0; inset-inline-start: var(--retrait, 16px); inset-inline-end: 0; height: 0.5px; background: var(--separateur);
+}
+.groupe > li { list-style: none; }
+.groupe > .ligne-hist, .groupe > .ligne-choix, .groupe > li > .ligne-choix, .groupe > .ligne:has(.pastille-ico) { --retrait: 68px; }
+.groupe > .ligne-choix.radio { --retrait: 16px; }
+.plan-liste > li > .ligne-choix { --retrait: 56px; }
+.ligne-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.ligne-txt > strong { font-weight: 600; }
+.ligne-txt > span { color: var(--texte-2); font-size: var(--t-sous); }
+.ligne-droite { color: var(--texte-2); font-size: var(--t-sous); text-align: end; white-space: nowrap; }
+.ligne > svg, .ligne-hist > svg, .ligne-choix > svg, .ligne-nav > svg { width: 15px; height: 15px; color: var(--texte-3); stroke-width: 2.6; }
+.ligne.action { color: var(--teinte-texte); }
+.ligne.action.danger { color: var(--danger-texte); }
+.carte.ligne-nav { background: var(--surface); border-radius: var(--rayon); padding: 14px 16px; margin-block: 12px; }
+.ligne-hist:active, .ligne-choix:active, .ligne-nav:active, .ligne.action:active, .ligne-serie:active { background: var(--remplissage); }
+.badge-type {
+  width: 40px; height: 40px; border-radius: 12px; flex: none; display: grid; place-items: center;
+  background: var(--remplissage); font-family: var(--police-chiffres); font-weight: 700; font-size: 19px;
+}
+.badge-type.cardio { color: var(--danger); }
+.badge-type svg { width: 20px; height: 20px; }
+.pastille-ico { width: 40px; height: 40px; border-radius: 12px; flex: none; display: grid; place-items: center; background: var(--teinte); color: #fff; }
+.pastille-ico svg { width: 20px; height: 20px; }
+.pastille-ico.or { background: var(--or); }
+
+.liste { list-style: none; margin: 10px 0 4px; padding: 0; }
+.liste li { position: relative; padding-inline-start: 18px; margin-block: 8px; line-height: 1.45; }
+.liste li::before { content: ""; position: absolute; inset-inline-start: 3px; top: 0.6em; width: 6px; height: 6px; border-radius: 50%; background: var(--teinte); }
+
+/* ---------- Boutons ---------- */
+.btn-principal, .btn-secondaire {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  width: 100%; border: 0; border-radius: 999px; font-weight: 600; text-align: center; transition: transform 0.12s, opacity 0.12s;
+}
+.btn-principal { min-height: 54px; margin-block-start: 16px; padding: 0 20px; background: var(--bouton); color: var(--sur-bouton); font-size: var(--t-corps); }
+.btn-secondaire { min-height: 50px; margin-block-start: 10px; padding: 6px 14px; background: var(--remplissage); color: var(--teinte-texte); font-size: var(--t-corps); }
+.btn-secondaire small { font-weight: 500; font-size: var(--t-note); color: var(--texte-2); }
+.btn-principal:active, .btn-secondaire:active { transform: scale(0.98); opacity: 0.85; }
+.btn-lien {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px; border: 0; background: none;
+  color: var(--teinte-texte); font-size: var(--t-corps); font-weight: 500; padding: 10px 2px; min-height: 44px;
+}
+.btn-lien.centre { display: flex; width: 100%; margin-block-start: 6px; }
+.btn-lien.danger { color: var(--danger-texte); }
+.btn-lien.discret { color: var(--texte-2); }
+.ligne-lien { display: flex; width: 100%; justify-content: space-between; margin-block-start: 6px; padding-inline: 0; }
+.ligne-lien svg { width: 15px; height: 15px; color: var(--texte-3); stroke-width: 2.6; }
+.btn-mini {
+  display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 20px; min-height: 40px; padding: 8px 16px 8px 12px; margin: 2px 0 6px;
+  background: var(--remplissage); color: var(--teinte-texte); font-size: var(--t-sous); font-weight: 600; text-align: start;
+}
+.btn-mini svg { width: 18px; height: 18px; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-block-start: 10px; }
+.duo > button { margin-block-start: 0; }
+
+/* ---------- Messages ---------- */
+.avis { display: flex; align-items: flex-start; gap: 12px; background: var(--surface); border-radius: var(--rayon); padding: 14px 16px; margin-block-end: 12px; font-size: var(--t-sous); }
+.avis > svg { width: 22px; height: 22px; margin-top: 1px; }
+.avis.info > svg { color: var(--teinte); }
+.avis.alerte > svg { color: var(--alerte); }
+.avis-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.avis-txt p { margin: 0; line-height: 1.4; }
+.avis .btn-lien { min-height: 36px; padding: 4px 0 0; font-size: var(--t-sous); font-weight: 600; }
+
+/* ---------- Semaine ---------- */
+.semaine { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-block-end: 12px; }
+.jour { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: var(--t-note); font-weight: 600; color: var(--texte-2); }
+.jour.auj span { color: var(--teinte-texte); font-weight: 800; }
+.jour i, .legende i { width: 34px; height: 34px; border-radius: 50%; background: var(--remplissage); display: grid; place-items: center; color: #fff; }
+.jour i svg { width: 17px; height: 17px; stroke-width: 3.2; }
+.jour i.fait, .legende i.fait { background: var(--teinte); }
+.jour i.cardio, .legende i.cardio { background: transparent; box-shadow: inset 0 0 0 3px var(--teinte); }
+.jour.auj i:not(.fait):not(.cardio) { box-shadow: inset 0 0 0 1.5px var(--teinte); background: transparent; }
+.legende { display: flex; gap: 18px; margin: 10px 0 0; font-size: var(--t-note); color: var(--texte-2); }
+.legende span { display: inline-flex; align-items: center; gap: 6px; }
+.legende i { width: 12px; height: 12px; }
+.legende i.cardio { box-shadow: inset 0 0 0 2px var(--teinte); }
+
+/* ---------- Séance ---------- */
+.seance-tete {
+  position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  margin: calc(-10px - var(--haut)) -16px 0; padding: calc(var(--haut) + 4px) 8px 4px; min-height: 52px;
+  background: var(--verre); -webkit-backdrop-filter: blur(20px) saturate(1.8); backdrop-filter: blur(20px) saturate(1.8);
+  border-block-end: 0.5px solid var(--separateur);
+}
+.seance-tete > :first-child { justify-self: start; }
+.seance-tete > :last-child { justify-self: end; }
+.btn-barre { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; color: var(--teinte-texte); font-size: 17px; min-height: 44px; padding: 0 8px; }
+.btn-barre svg { width: 21px; height: 21px; }
+.btn-barre.fort { font-weight: 600; }
+.seance-titre { text-align: center; display: flex; flex-direction: column; line-height: 1.2; }
+.seance-titre strong { font-size: 17px; }
+.seance-titre span { color: var(--texte-2); font-size: 13px; font-variant-numeric: tabular-nums; }
+.progression { display: flex; gap: 4px; margin: 12px 0 16px; }
+.progression i { flex: 1; height: 5px; border-radius: 3px; background: var(--remplissage-fort); }
+.progression i.fait { background: var(--teinte); }
+.progression i.courant { background: var(--teinte); opacity: 0.4; }
+.progression i.saute { background: var(--remplissage); }
+.exo-num { font-size: var(--t-sous); font-weight: 600; color: var(--texte-2); margin: 0 0 4px; }
+.exo h2 { font-size: var(--t-hero); line-height: 1.12; letter-spacing: -0.01em; margin: 0 0 14px; }
+.exo + .exo { margin-block-start: 26px; padding-block-start: 22px; border-block-start: 0.5px solid var(--separateur); }
+.exo:not(.courant) .consigne, .exo:not(.courant) .petit { display: none; }
+.insecable { white-space: nowrap; }
+.etoile { display: inline-block; vertical-align: 0.06em; color: var(--or); }
+.etoile svg { width: 0.72em; height: 0.72em; }
+.donnees {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+  background: var(--surface); border-radius: var(--rayon); padding: 12px 0; margin: 0 0 14px;
+}
+.donnees.deux { grid-auto-flow: row; grid-template-columns: 1fr 1fr; row-gap: 14px; }
+.donnees > div { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0 6px; min-width: 0; text-align: center; }
+.donnees > div + div { border-inline-start: 0.5px solid var(--separateur); }
+.donnees.deux > div:nth-child(odd) { border-inline-start: 0; }
+.donnees span { font-size: var(--t-note); color: var(--texte-2); font-weight: 500; }
+.donnees strong { font-family: var(--police-chiffres); font-size: calc(var(--base) * 1.12); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.infos { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.infos li { display: flex; align-items: flex-start; gap: 8px; font-size: var(--t-sous); font-weight: 600; }
+.infos svg { width: 20px; height: 20px; }
+.infos li.ok svg { color: var(--ok); stroke-width: 3; }
+.infos li.alerte svg { color: var(--alerte); }
+.infos li.info svg { color: var(--teinte); }
+.note-coach { display: flex; align-items: flex-start; gap: 10px; background: var(--surface); border-radius: 14px; padding: 12px 14px; margin: 0 0 12px; font-size: var(--t-sous); }
+.carte .note-coach { background: var(--surface-2); margin: 12px 0 0; }
+.note-coach svg { width: 18px; height: 18px; color: var(--alerte); margin-top: 1px; }
+.consigne { font-size: var(--t-corps); margin: 0 0 12px; line-height: 1.42; }
+.series { list-style: none; margin: 10px 0 0; padding: 0; background: var(--surface); border-radius: var(--rayon); overflow: hidden; }
+.serie { position: relative; }
+.serie + .serie::before { content: ""; position: absolute; top: 0; inset-inline-start: 56px; inset-inline-end: 0; height: 0.5px; background: var(--separateur); }
+.serie.courante::before, .serie.edition::before, .serie.courante + .serie::before, .serie.edition + .serie::before { content: none; }
+.ligne-serie, .serie.a-venir, .serie.faite:not(:has(button)) {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 10px 16px; border: 0; background: none; text-align: start; font-size: var(--t-corps);
+}
+.num-serie {
+  width: 28px; height: 28px; border-radius: 50%; flex: none; display: grid; place-items: center;
+  background: var(--remplissage); color: var(--texte-2); font-family: var(--police-chiffres); font-size: var(--t-sous); font-weight: 700;
+}
+.num-serie.actif { background: var(--teinte); color: #fff; }
+.num-serie.ok { background: var(--ok); color: #fff; }
+.num-serie svg { width: 15px; height: 15px; stroke-width: 3.2; }
+.serie-val { flex: 1; min-width: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.a-venir .serie-val { color: var(--texte-2); font-weight: 500; }
+.serie-rir { color: var(--texte-2); font-size: var(--t-sous); white-space: nowrap; }
+.coche { color: var(--ok); }
+.coche svg { width: 22px; height: 22px; stroke-width: 3; }
+.serie.courante, .serie.edition { margin: 6px; padding: 12px 10px 14px; border-radius: 14px; box-shadow: inset 0 0 0 2px var(--teinte); }
+.serie-tete { display: flex; align-items: center; gap: 10px; margin: 0 4px 10px; }
+.serie-tete strong { flex: 1; font-size: var(--t-corps); }
+.etiquette { font-size: var(--t-note); font-weight: 600; color: var(--texte-2); }
+.stepper { display: grid; grid-template-columns: 58px 1fr 58px; align-items: center; gap: 8px; margin-block: 4px; }
+.pas {
+  width: 58px; height: 58px; border-radius: 50%; border: 0; padding: 0; display: grid; place-items: center;
+  background: var(--remplissage); color: var(--texte); transition: transform 0.1s;
+}
+.pas svg { width: 24px; height: 24px; stroke-width: 2.6; }
+.pas:active { background: var(--remplissage-fort); transform: scale(0.93); }
+.valeur { display: flex; align-items: baseline; justify-content: center; gap: 6px; min-width: 0; }
+.valeur input, .valeur strong {
+  font-family: var(--police-chiffres); font-size: calc(var(--base) * 2.55); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums;
+  border: 0; border-block-end: 2px solid var(--separateur); border-radius: 0; background: transparent; padding: 2px 0; outline: none; text-align: end; min-width: 0;
+}
+.valeur input { width: 2.3ch; }
+.stepper.kg .valeur input { width: 4.2ch; }
+.valeur strong { border: 0; }
+.valeur input:focus { border-color: var(--teinte); }
+.valeur input::placeholder { font-family: var(--police); font-size: var(--t-sous); font-weight: 600; color: var(--texte-2); }
+.valeur span { color: var(--texte-2); font-weight: 600; font-size: var(--t-corps); white-space: nowrap; }
+.rir-titre { font-weight: 600; font-size: var(--t-sous); margin: 14px 4px 8px; }
+.rir-titre small { color: var(--texte-2); font-weight: 500; font-size: inherit; }
+.puces { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; padding: 3px; border-radius: 999px; background: var(--remplissage); }
+.puces button {
+  min-height: 44px; border: 0; border-radius: 999px; background: transparent; color: var(--texte);
+  font-family: var(--police-chiffres); font-size: calc(var(--base) * 1.06); font-weight: 600;
+}
+.puces button.choisie { background: var(--teinte); color: #fff; }
+.verite { margin-block-start: 14px; padding: 12px 12px 10px; border-radius: 14px; background: var(--surface-2); }
+.verite .ligne-titre strong { font-size: var(--t-corps); }
+.verite .petit { margin: 10px 2px 8px; }
+.verite .rir-titre { margin-inline: 2px; }
+.ligne-titre { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+.btn-lien.discret.centre { margin-block-start: 8px; }
+.suivant { color: var(--texte-2); text-align: center; font-size: var(--t-sous); margin: 4px 16px; }
+.suivant strong { color: var(--texte); font-weight: 600; }
+.termine { padding: 28px 20px 20px; }
+.termine h2 { margin-block: 12px 4px; }
+.grand-ok { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--ok); color: #fff; }
+.grand-ok svg { width: 34px; height: 34px; stroke-width: 3; }
+
+/* Interrupteur (style iOS) */
+.interrupteur { width: 51px; height: 31px; border-radius: 16px; border: 0; background: var(--remplissage-fort); position: relative; flex: none; padding: 0; transition: background 0.2s; }
+.interrupteur i { position: absolute; top: 2px; inset-inline-start: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2), 0 0 1px rgba(0, 0, 0, 0.15); transition: inset-inline-start 0.2s; }
+.interrupteur.on { background: var(--ok); }
+.interrupteur.on i { inset-inline-start: 22px; }
+
+/* Barre d'action flottante (repos + validation) */
+.barre-action {
+  position: fixed; inset-inline: 0; bottom: 0; z-index: 10;
+  padding: 26px 16px calc(var(--bas) + 12px);
+  background: linear-gradient(to bottom, transparent, var(--fond) 26px);
+}
+.barre-action > * { max-width: 528px; margin-inline: auto; }
+.barre-action .btn-principal { margin-block-start: 10px; box-shadow: 0 6px 18px rgba(0, 113, 227, 0.28); }
+.repos { background: var(--surface); color: var(--texte); border-radius: 22px; padding: 12px 14px 14px; box-shadow: var(--ombre-flottante); }
+.repos-ligne { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.repos-label { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--texte-2); font-size: var(--t-sous); }
+.repos-label svg { width: 18px; height: 18px; }
+.repos strong { font-family: var(--police-chiffres); font-size: calc(var(--base) * 2.35); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.repos.fini strong { color: var(--ok-texte); font-size: calc(var(--base) * 1.6); }
+.repos-barre { height: 6px; border-radius: 3px; background: var(--remplissage-fort); overflow: hidden; margin: 12px 0; }
+.repos-barre i { display: block; height: 100%; width: 0; border-radius: 3px; background: var(--teinte); transition: width 0.3s linear; }
+.repos.fini .repos-barre i { background: var(--ok); }
+.repos-btns { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.repos-btns button { min-height: 44px; border-radius: 999px; border: 0; background: var(--remplissage); color: var(--texte); font-weight: 600; font-size: var(--t-sous); font-variant-numeric: tabular-nums; }
+.repos-btns button:active { background: var(--remplissage-fort); }
+.enchaine { display: flex; align-items: center; justify-content: center; gap: 8px; text-align: center; font-weight: 600; font-size: var(--t-sous); color: var(--teinte-texte); background: var(--surface); border-radius: 999px; padding: 12px 16px; box-shadow: var(--ombre-flottante); }
+.enchaine svg { width: 18px; height: 18px; }
+body.flash .repos, body.flash .carte.cardio { animation: flash 1.2s ease-out; }
+body.flash .repos strong, body.flash .repos .repos-label { color: inherit; }
+@keyframes flash { 0%, 40% { background: var(--ok); color: #000; } 100% { background: var(--surface); color: var(--texte); } }
+
+/* ---------- Fin de séance, chiffres ---------- */
+.chiffres { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.chiffres > div { display: flex; flex-direction: column; gap: 2px; padding: 0 12px; min-width: 0; }
+.chiffres > div:first-child { padding-inline-start: 0; }
+.chiffres > div + div { border-inline-start: 0.5px solid var(--separateur); }
+.chiffres span { font-size: var(--t-note); color: var(--texte-2); font-weight: 500; }
+.chiffres strong { font-family: var(--police-chiffres); font-size: calc(var(--base) * 1.5); font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.chiffres strong small { font-family: var(--police); font-size: var(--t-sous); font-weight: 600; color: var(--texte-2); }
+.chiffres.petits strong { font-size: var(--t-corps); font-weight: 600; }
+.chiffres + .sous { margin-block-start: 14px; }
+.ligne-choix.radio { justify-content: space-between; }
+.radio-coche { width: 22px; color: var(--teinte); }
+.radio-coche svg { width: 20px; height: 20px; stroke-width: 3; }
+.ligne-choix.radio.choisie strong { color: var(--teinte-texte); }
+.champ textarea { width: 100%; min-height: 84px; border: 0; background: transparent; padding: 0; font-size: var(--t-corps); line-height: 1.4; resize: none; outline: none; }
+.champ textarea::placeholder { color: var(--texte-3); }
+
+/* ---------- Fractionné ---------- */
+.carte.cardio { padding: 26px 16px 18px; }
+.seance-tete + .carte { margin-block-start: 16px; }
+.phase-nom { font-size: var(--t-titre3); font-weight: 700; color: var(--teinte-texte); margin: 0; }
+.minuteur { font-family: var(--police-chiffres); font-size: min(calc(var(--base) * 5.2), 104px); font-weight: 700; line-height: 1; margin: 12px 0 6px; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.carte.cardio.intense { box-shadow: inset 0 0 0 3px var(--danger); }
+.carte.cardio.intense .phase-nom, .carte.cardio.intense .minuteur { color: var(--danger-texte); }
+.carte.cardio .btn-secondaire { margin-block-start: 16px; }
+.phases { list-style: none; margin: 0; padding: 0; }
+.phases li { position: relative; display: flex; align-items: center; gap: 10px; padding: 12px 16px; font-size: var(--t-corps); }
+.phases li + li::before { content: ""; position: absolute; top: 0; inset-inline-start: 48px; inset-inline-end: 0; height: 0.5px; background: var(--separateur); }
+.phase-ico { width: 22px; color: var(--ok); }
+.phase-ico svg { width: 18px; height: 18px; stroke-width: 3; }
+.phase-txt { flex: 1; }
+.phase-duree { color: var(--texte-2); font-variant-numeric: tabular-nums; }
+.phases li.faite { color: var(--texte-2); }
+.phases li.actuelle { font-weight: 700; color: var(--teinte-texte); }
+.phases li.actuelle .phase-ico::before { content: ""; display: block; width: 10px; height: 10px; margin-inline-start: 4px; border-radius: 50%; background: var(--teinte); }
+
+/* ---------- Programme ---------- */
+.segments {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(max-content, 1fr); gap: 2px; padding: 3px; margin-block-end: 16px;
+  border-radius: 999px; background: var(--remplissage);
+}
+.segments button {
+  border: 0; background: transparent; border-radius: 999px; padding: 8px 2px; min-height: 38px;
+  font-size: 15px; font-weight: 600; color: var(--texte); white-space: nowrap; padding-inline: 10px;
+}
+.segments button.actif { background: var(--segment); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.04); }
+.resume h2 { font-size: var(--t-hero); letter-spacing: -0.01em; }
+.resume .titre-seance { color: var(--texte-2); margin-block: 2px 14px; }
+.carte .donnees { background: var(--surface-2); margin: 0; }
+.prog-num { display: flex; align-items: center; gap: 6px; margin: 22px 4px 8px; font-size: var(--t-sous); font-weight: 600; color: var(--texte-2); }
+.prog-num svg { width: 17px; height: 17px; color: var(--teinte); }
+.carte.prog { padding-block-end: 0; overflow: hidden; }
+.prog-exo h3 { font-size: var(--t-titre3); font-weight: 700; line-height: 1.2; margin-block-end: 12px; }
+.prog-exo .donnees { margin-block-end: 12px; }
+.prog-exo .consigne { font-size: var(--t-sous); color: var(--texte-2); margin-block-end: 6px; }
+.prog-exo + .prog-exo { margin-inline: -16px; padding: 18px 16px 0; border-block-start: 6px solid var(--fond); }
+.lignes { margin-inline: -16px; }
+.lignes .ligne { justify-content: space-between; min-height: 50px; }
+.lignes .ligne > span { flex: 1; min-width: 0; }
+.lignes .ligne strong { font-weight: 500; color: var(--texte-2); white-space: nowrap; }
+.palier select {
+  -webkit-appearance: none; appearance: none; border: 0; border-radius: 999px; padding: 7px 30px 7px 14px; font-size: var(--t-corps); font-weight: 600;
+  color: var(--teinte-texte); font-variant-numeric: tabular-nums;
+  background: var(--remplissage) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230066d6' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 9.5 5-5 5 5M7 14.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 10px center / 14px 14px;
+}
+@media (prefers-color-scheme: dark) {
+  .palier select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23409cff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 9.5 5-5 5 5M7 14.5l5 5 5-5'/%3E%3C/svg%3E"); }
+}
+.plan h3 { font-size: var(--t-titre3); font-weight: 700; margin-block-end: 8px; }
+.plan p, .plan li { line-height: 1.45; }
+
+/* ---------- Historique, détail ---------- */
+.infos-seance { font-size: var(--t-sous); color: var(--texte-2); margin: -8px 4px 16px; }
+.groupe-titre { font-size: var(--t-corps); font-weight: 600; padding: 14px 16px 4px; margin: 0; }
+.groupe .series { margin: 0; background: none; border-radius: 0; }
+.mini-champs { display: flex; gap: 8px; flex: 1; justify-content: flex-end; }
+.mini-champ { display: flex; flex-direction: column; gap: 2px; font-size: var(--t-note); color: var(--texte-2); }
+.mini-champ input { width: 72px; font-size: var(--t-corps); padding: 7px 8px; border-radius: 10px; border: 0; background: var(--remplissage); color: var(--texte); font-variant-numeric: tabular-nums; }
+.serie.edition-hist { display: flex; align-items: center; gap: 12px; padding: 10px 16px; }
+
+/* ---------- Progrès, bilan ---------- */
+.repere h3 { margin: 0; }
+.evolution { display: flex; align-items: baseline; gap: 8px; margin: 6px 0 2px; }
+.evolution strong { font-family: var(--police-chiffres); font-size: var(--t-hero); font-weight: 700; font-variant-numeric: tabular-nums; }
+.evolution.hausse strong { color: var(--ok-texte); }
+.evolution span { font-size: var(--t-sous); color: var(--texte-2); }
+.courbe-zone { position: relative; margin: 6px 0 14px; color: var(--teinte); }
+.courbe { display: block; width: 100%; height: 84px; overflow: visible; }
+.courbe-point { position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: var(--teinte); box-shadow: 0 0 0 3px var(--surface); }
+.repere .chiffres { padding-block-start: 12px; border-block-start: 0.5px solid var(--separateur); }
+.tableau { width: 100%; border-collapse: collapse; font-size: var(--t-sous); }
+.tableau th { text-align: start; font-size: var(--t-note); color: var(--texte-2); font-weight: 600; padding: 0 0 8px; vertical-align: bottom; }
+.tableau td { padding: 10px 0; border-block-start: 0.5px solid var(--separateur); vertical-align: top; }
+.tableau th + th, .tableau td + td { text-align: end; padding-inline-start: 10px; font-variant-numeric: tabular-nums; }
+.tableau td + td { white-space: nowrap; }
+.tableau td:first-child { overflow-wrap: anywhere; }
+.tableau tr.bas td { color: var(--alerte-texte); font-weight: 600; }
+.tableau + .petit { margin: 10px 0 0; font-size: var(--t-note); }
+
+/* ---------- Barre d'onglets flottante ---------- */
+/* Fondu du contenu sous la barre (équivalent de l'effet de bord de défilement d'iOS) */
+.fondu-bas { position: fixed; inset-inline: 0; bottom: 0; z-index: 9; height: calc(var(--bas) + 96px); pointer-events: none; background: linear-gradient(to bottom, transparent, var(--fond) 62%); }
+.onglets {
+  position: fixed; z-index: 10; inset-inline: 16px; bottom: max(12px, calc(var(--bas) - 6px)); max-width: 440px; margin-inline: auto;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; padding: 5px; border-radius: 999px;
+  background: var(--verre); -webkit-backdrop-filter: blur(24px) saturate(1.8); backdrop-filter: blur(24px) saturate(1.8);
+  box-shadow: var(--ombre-flottante), inset 0 0 0 0.5px var(--verre-bord);
+}
+.onglets button {
+  border: 0; background: transparent; border-radius: 999px; min-height: 54px; padding: 6px 0 5px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  color: var(--texte); font-size: 10.5px; font-weight: 600; letter-spacing: 0.01em;
+}
+.onglets button svg { width: 24px; height: 24px; }
+.onglets button.actif { color: var(--teinte); background: var(--remplissage); }
+
+/* ---------- Feuilles, voile, messages ---------- */
+.voile { position: fixed; inset: 0; z-index: 20; background: rgba(0, 0, 0, 0.32); animation: apparait 0.2s ease-out; }
+.feuille {
+  position: fixed; z-index: 21; inset-inline: 8px; bottom: max(8px, var(--bas)); max-width: 560px; margin-inline: auto; max-height: 84vh; overflow-y: auto;
+  background: var(--feuille); border-radius: 32px; padding: 8px 16px 16px; box-shadow: var(--ombre-flottante);
+  -webkit-overflow-scrolling: touch; overscroll-behavior: contain; animation: monte 0.28s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.poignee { width: 36px; height: 5px; border-radius: 3px; background: var(--texte-3); opacity: 0.6; margin: 0 auto 8px; }
+.feuille-tete { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 4px 4px 14px; }
+.feuille .titre-section { margin-block-start: 22px; }
+.plan-liste { margin: 0 0 12px; padding: 0; }
+.ligne-choix.actuel strong { color: var(--teinte-texte); }
+.ligne-choix.saute { opacity: 0.75; }
+@keyframes monte { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes apparait { from { opacity: 0; } }
+.toast {
+  position: fixed; z-index: 30; inset-inline: 24px; bottom: calc(max(12px, calc(var(--bas) - 6px)) + 78px); max-width: 420px; margin-inline: auto; width: fit-content;
+  background: rgba(28, 28, 30, 0.94); color: #fff; border-radius: 22px; padding: 12px 20px; text-align: center;
+  font-weight: 600; font-size: var(--t-sous); box-shadow: var(--ombre-flottante); animation: monte 0.25s ease-out;
+}
+@media (prefers-color-scheme: dark) { .toast { background: rgba(72, 72, 74, 0.96); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+</style>
+</head>
+<body>
+<div id="app"><main class="ecran"><p>Chargement de Forge…</p></main></div>
+<noscript><p>Forge a besoin de JavaScript pour fonctionner.</p></noscript>
+<script>window.FORGE_VERSION = '1.1.0';</script>
+<script>
+/* Forge — programme du bloc 1 (validé le 28/12/2026). Aucune donnée personnelle ici. */
+(function (racine) {
+  'use strict';
+
+  // unite : 'kg' (défaut) | 'aide' (kg d'assistance, moins = plus dur) | 'pdc' (poids du corps) | 'sec' (secondes)
+  // depart : charge de départ (null = « à trouver ») ; trouver : valeur proposée au stepper quand la charge est à trouver
+  // pas : plus petit écart de charge disponible ; palier : saut de charge quand la fourchette est atteinte
+  // gros : gros exercice (échauffement spécifique, 45 s par série) ; guide : machine, poulie ou curl (test de vérité possible)
+  const EXOS = {
+    // ---------- Séance A ----------
+    tirage_vertical: { nom: 'Tirage vertical prise large', groupe: 'dos', reps: [8, 12], rir: [1, 2], gros: true, guide: true, depart: 45, pas: 5, palier: 5, repere: true, alt: 'tractions_assistees',
+      consigne: "Poitrine sortie, tire les coudes vers les hanches jusqu'au haut de la poitrine." },
+    tractions_assistees: { nom: 'Tractions assistées', groupe: 'dos', unite: 'aide', gros: true, guide: true, depart: 45, pas: 5, palier: 5,
+      consigne: "La charge affichée est l'aide de la machine : moins d'aide, plus dur." },
+    presse: { nom: 'Presse à cuisses', groupe: 'quadriceps', reps: [10, 15], rir: [1, 2], gros: true, guide: true, depart: 120, pas: 5, palier: 10, repere: true, alt: 'hack_squat',
+      consigne: 'Bas du dos collé au dossier, descends tant que le bassin ne décolle pas, ne verrouille jamais les genoux.' },
+    hack_squat: { nom: 'Hack squat', groupe: 'quadriceps', gros: true, guide: true, depart: null, trouver: 40, pas: 5, palier: 10,
+      consigne: "Dos bien calé, descente contrôlée, genoux dans l'axe des pieds." },
+    incline_halteres: { nom: 'Développé incliné haltères (banc à 30°)', groupe: 'pecs', reps: [8, 12], rir: [2, 3], gros: true, depart: 16, pas: 2, palier: 2, alt: 'incline_machine',
+      consigne: 'Omoplates serrées, coudes à environ 45° du buste.' },
+    incline_machine: { nom: 'Développé incliné à la machine', groupe: 'pecs', rir: [1, 2], gros: true, guide: true, depart: null, trouver: 30, pas: 5, palier: 5,
+      consigne: 'Omoplates serrées, amplitude complète.' },
+    curl_debout: { nom: 'Curl haltères debout', groupe: 'biceps', reps: [8, 12], rir: [1, 2], guide: true, depart: 10, pas: 2, palier: 2, repere: true, alt: 'curl_ez',
+      consigne: 'Coudes fixes contre le corps, descente complète.' },
+    curl_ez: { nom: 'Curl barre EZ', groupe: 'biceps', guide: true, depart: null, trouver: 20, pas: 2.5, palier: 2.5,
+      consigne: "Coudes fixes, pas d'élan." },
+    pullover_poulie: { nom: 'Pull-over à la poulie haute, bras tendus', groupe: 'dos', reps: [12, 15], rir: [1, 2], guide: true, depart: null, trouver: 15, pas: 2.5, palier: 2.5, alt: 'pullover_machine',
+      consigne: 'Bras presque tendus, ramène la barre vers les cuisses en arc de cercle.' },
+    pullover_machine: { nom: 'Pull-over à la machine', groupe: 'dos', guide: true, depart: null, trouver: 30, pas: 5, palier: 5,
+      consigne: 'Mouvement en arc de cercle, bras presque tendus.' },
+    curl_marteau: { nom: 'Curl marteau', groupe: 'biceps', reps: [10, 15], rir: [1, 2], guide: true, depart: 10, pas: 2, palier: 2, alt: 'curl_corde',
+      consigne: 'Pouces vers le haut, coudes fixes.' },
+    curl_corde: { nom: 'Curl à la corde', groupe: 'biceps', guide: true, depart: null, trouver: 15, pas: 2.5, palier: 2.5,
+      consigne: 'Prise neutre, coudes fixes.' },
+    crunch_poulie: { nom: 'Crunch à la poulie haute', groupe: 'abdos', reps: [10, 15], rir: [1, 2], guide: true, depart: null, trouver: 20, pas: 2.5, palier: 5, alt: 'crunch_sol',
+      consigne: 'Enroule le dos, les côtes vers le bassin, hanches immobiles.' },
+    crunch_sol: { nom: 'Crunch au sol', groupe: 'abdos', unite: 'pdc',
+      consigne: 'Enroule le haut du dos sans tirer sur la nuque.' },
+
+    // ---------- Séance B ----------
+    couche_halteres: { nom: 'Développé couché haltères', groupe: 'pecs', reps: [8, 12], rir: [2, 3], gros: true, depart: 20, pas: 2, palier: 2, repere: true, alt: 'couche_machine',
+      consigne: 'Pieds ancrés, omoplates serrées, haltères jusqu\'au niveau de la poitrine.' },
+    couche_machine: { nom: 'Développé couché à la machine', groupe: 'pecs', rir: [1, 2], gros: true, guide: true, depart: null, trouver: 40, pas: 5, palier: 5,
+      consigne: 'Omoplates serrées, amplitude complète.' },
+    sdt_roumain: { nom: 'Soulevé de terre roumain (barre)', groupe: 'ischios', reps: [8, 12], rir: [2, 3], gros: true, pasEchec: true, depart: 40, pas: 2.5, palier: 2.5, alt: 'sdt_roumain_halteres',
+      consigne: 'Genoux légèrement fléchis et fixes, hanches vers l\'arrière, dos plat, barre contre les cuisses. Arrête la descente quand les ischios sont étirés.' },
+    sdt_roumain_halteres: { nom: 'Soulevé de terre roumain (haltères)', groupe: 'ischios', gros: true, pasEchec: true, depart: null, trouver: 16, pas: 2, palier: 2,
+      consigne: 'Dos plat, hanches vers l\'arrière, haltères le long des cuisses.' },
+    rowing_appuye: { nom: 'Rowing poitrine appuyée (machine)', groupe: 'dos', reps: [10, 12], rir: [2, 3], gros: true, guide: true, depart: null, trouver: 30, pas: 2.5, palier: 5, alt: 'rowing_haltere',
+      consigne: 'Poitrine collée au support, marque 1 s de pause en haut.' },
+    rowing_haltere: { nom: 'Rowing haltère un bras', groupe: 'dos', gros: true, depart: null, trouver: 20, pas: 2, palier: 2,
+      consigne: 'Dos plat, tire le coude vers la hanche.' },
+    extension_nuque_poulie: { nom: 'Extension triceps au-dessus de la tête (poulie, corde)', groupe: 'triceps', reps: [10, 15], rir: [1, 2], guide: true, depart: null, trouver: 15, pas: 2.5, palier: 2.5, alt: 'extension_nuque_haltere',
+      consigne: "Coudes près de la tête, descends jusqu'à sentir l'étirement." },
+    extension_nuque_haltere: { nom: 'Extension triceps au-dessus de la tête (haltère, assis)', groupe: 'triceps', depart: null, trouver: 14, pas: 2, palier: 2,
+      consigne: "Coudes près de la tête, descends jusqu'à sentir l'étirement." },
+    elevations_laterales: { nom: 'Élévations latérales haltères', groupe: 'epaules', reps: [12, 20], rir: [1, 2], depart: 8, pas: 2, palier: 2, alt: 'elevations_poulie',
+      consigne: "Monte jusqu'à hauteur d'épaules, sans balancer." },
+    elevations_poulie: { nom: 'Élévations latérales (poulie ou machine)', groupe: 'epaules', guide: true, depart: null, trouver: 5, pas: 2.5, palier: 2.5,
+      consigne: "Monte jusqu'à hauteur d'épaules, sans balancer." },
+    extension_poulie_haute: { nom: 'Extension triceps à la poulie haute', groupe: 'triceps', reps: [10, 15], rir: [1, 2], guide: true, depart: null, trouver: 20, pas: 2.5, palier: 2.5, alt: 'extension_corde',
+      consigne: 'Coudes collés au corps.' },
+    extension_corde: { nom: 'Extension triceps à la corde', groupe: 'triceps', guide: true, depart: null, trouver: 15, pas: 2.5, palier: 2.5,
+      consigne: 'Coudes collés au corps, écarte la corde en bas.' },
+    releves_jambes: { nom: 'Relevés de jambes', groupe: 'abdos', reps: [10, 15], rir: [1, 2], unite: 'pdc', alt: 'releves_sol',
+      consigne: 'Enroule le bassin vers le haut, ne te contente pas de lever les jambes.' },
+    releves_sol: { nom: 'Relevés de jambes au sol', groupe: 'abdos', unite: 'pdc',
+      consigne: 'Bas du dos plaqué au sol, enroule le bassin.' },
+
+    // ---------- Séance C ----------
+    squat: { nom: 'Squat barre', groupe: 'quadriceps', reps: [6, 10], rir: [2, 3], gros: true, pasEchec: true, depart: 60, pas: 2.5, palier: 2.5, alt: 'squat_guide',
+      consigne: "Genoux dans l'axe des pieds, descends au moins à la parallèle tant que le dos reste droit." },
+    squat_guide: { nom: 'Hack squat ou squat guidé', groupe: 'quadriceps', gros: true, guide: true, depart: null, trouver: 50, pas: 5, palier: 5,
+      consigne: "Dos bien calé, genoux dans l'axe des pieds." },
+    rowing_assis: { nom: 'Rowing assis à la poulie, prise serrée', groupe: 'dos', reps: [8, 12], rir: [2, 3], gros: true, guide: true, depart: 45, pas: 5, palier: 5, repere: true, alt: 'rowing_machine',
+      consigne: 'Buste immobile, poignée vers le nombril, épaules basses.' },
+    rowing_machine: { nom: 'Rowing à la machine', groupe: 'dos', gros: true, guide: true, depart: null, trouver: 40, pas: 5, palier: 5,
+      consigne: 'Buste immobile, tire les coudes vers l\'arrière.' },
+    militaire_halteres: { nom: 'Développé militaire haltères, assis', groupe: 'epaules', reps: [8, 12], rir: [2, 3], gros: true, depart: 12, pas: 2, palier: 2, alt: 'developpe_epaules_machine',
+      consigne: 'Dossier presque vertical, pousse sans cambrer.' },
+    developpe_epaules_machine: { nom: 'Développé épaules à la machine', groupe: 'epaules', rir: [1, 2], gros: true, guide: true, depart: null, trouver: 25, pas: 5, palier: 5,
+      consigne: 'Dos calé, pousse sans cambrer.' },
+    curl_incline: { nom: 'Curl incliné haltères', groupe: 'biceps', reps: [10, 12], rir: [1, 2], guide: true, depart: 8, pas: 2, palier: 2, alt: 'curl_pupitre',
+      consigne: 'Banc à 45-60°, bras pendants derrière le buste.' },
+    curl_pupitre: { nom: 'Curl pupitre', groupe: 'biceps', guide: true, depart: null, trouver: 15, pas: 2.5, palier: 2.5,
+      consigne: 'Bras bien calés sur le pupitre, descente complète.' },
+    barre_front: { nom: 'Barre au front (barre EZ)', groupe: 'triceps', reps: [10, 12], rir: [1, 2], depart: null, trouver: 15, pas: 2.5, palier: 2.5, alt: 'extension_corde',
+      consigne: 'Coudes fixes et pointés vers le plafond.' },
+    leg_curl_assis: { nom: 'Leg curl assis', groupe: 'ischios', reps: [10, 15], rir: [1, 2], guide: true, depart: null, trouver: 30, pas: 2.5, palier: 5, alt: 'leg_curl_allonge',
+      consigne: 'Cuisses bien calées, remontée contrôlée.' },
+    leg_curl_allonge: { nom: 'Leg curl allongé', groupe: 'ischios', guide: true, depart: null, trouver: 25, pas: 2.5, palier: 5,
+      consigne: 'Hanches plaquées, remontée contrôlée.' },
+    roue_abdominale: { nom: 'Roue abdominale', groupe: 'abdos', reps: [8, 12], rir: [1, 2], unite: 'pdc', alt: 'planche',
+      consigne: 'À genoux, petite amplitude au début, ne creuse jamais le bas du dos.' },
+    planche: { nom: 'Planche', groupe: 'abdos', unite: 'sec', reps: [30, 45],
+      consigne: 'Corps gainé et aligné, respire normalement.' },
+
+    // ---------- Séance bonus ----------
+    face_pull: { nom: 'Face pull (corde vers le visage)', groupe: 'epaules', reps: [12, 15], rir: [1, 2], guide: true, depart: null, trouver: 15, pas: 2.5, palier: 2.5,
+      consigne: "Tire la corde vers le visage, coudes hauts : c'est pour l'arrière d'épaule." }
+  };
+
+  const SEANCES = {
+    A: {
+      titre: 'Dos (largeur) + biceps',
+      slots: [
+        { exs: ['tirage_vertical'], series: 4, repos: 120 },
+        { exs: ['presse'], series: 3, repos: 120 },
+        { exs: ['incline_halteres'], series: 3, repos: 120 },
+        { exs: ['curl_debout'], series: 3, repos: 90 },
+        { exs: ['pullover_poulie'], series: 3, repos: 90 },
+        { exs: ['curl_marteau', 'crunch_poulie'], series: 3, repos: 60 }
+      ],
+      verite: ['curl_debout', 'pullover_poulie'],
+      cardioApres: true
+    },
+    B: {
+      titre: 'Pectoraux/épaules + triceps',
+      slots: [
+        { exs: ['couche_halteres'], series: 4, repos: 120 },
+        { exs: ['sdt_roumain'], series: 3, repos: 120 },
+        { exs: ['rowing_appuye'], series: 3, repos: 120 },
+        { exs: ['extension_nuque_poulie'], series: 3, repos: 90 },
+        { exs: ['elevations_laterales'], series: 3, repos: 90 },
+        { exs: ['extension_poulie_haute', 'releves_jambes'], series: 3, repos: 60 }
+      ],
+      verite: ['extension_nuque_poulie', 'extension_poulie_haute'],
+      cardioApres: true
+    },
+    C: {
+      titre: 'Jambes + dos (épaisseur) + bras',
+      slots: [
+        { exs: ['squat'], series: 3, repos: 150 },
+        { exs: ['rowing_assis'], series: 4, repos: 120 },
+        { exs: ['militaire_halteres'], series: 3, repos: 120 },
+        { exs: ['curl_incline', 'barre_front'], series: 4, repos: 60 },
+        { exs: ['leg_curl_assis'], series: 3, repos: 90 },
+        { exs: ['elevations_laterales', 'roue_abdominale'], series: 3, repos: 60 }
+      ],
+      verite: ['leg_curl_assis', 'curl_incline'],
+      cardioApres: false
+    },
+    BONUS: {
+      titre: 'Bonus : bras, épaules, abdos + 15 min de cardio',
+      slots: [
+        { exs: ['curl_debout', 'extension_nuque_poulie'], series: 3, repos: 60 },
+        { exs: ['elevations_laterales', 'face_pull'], series: 3, repos: 60 },
+        { exs: ['crunch_poulie'], series: 2, repos: 60 }
+      ],
+      verite: ['curl_debout'],
+      cardioMin: 15,
+      cardioApres: false
+    }
+  };
+
+  const GROUPES = {
+    dos: { nom: 'Dos', repere3: 14, cible: '≥ 10' },
+    biceps: { nom: 'Biceps', repere3: 10, cible: '≥ 10' },
+    triceps: { nom: 'Triceps', repere3: 10, cible: '≥ 10' },
+    epaules: { nom: 'Épaules', repere3: 9, cible: '6-10' },
+    abdos: { nom: 'Abdos', repere3: 9, cible: '6-10' },
+    pecs: { nom: 'Pectoraux', repere3: 7, cible: '6-10' },
+    quadriceps: { nom: 'Quadriceps', repere3: 6, cible: '6-10' },
+    ischios: { nom: 'Ischios/fessiers', repere3: 6, cible: '6-10' }
+  };
+
+  const PROGRAMME = {
+    version: '2026-12-28',
+    bloc: 1,
+    nomBloc: 'Bloc 1',
+    semaines: 8,
+    semainesCalibration: 2,
+    cycle: ['A', 'B', 'C'],
+    reperes: ['tirage_vertical', 'presse', 'curl_debout', 'couche_halteres', 'rowing_assis'],
+    minimumSeriesSemaine: 4,
+    exos: EXOS,
+    seances: SEANCES,
+    groupes: GROUPES,
+    // Modèle de durée validé à l'étape 4 (secondes)
+    duree: { serieGros: 45, serieIso: 40, installation: 60, transition: 15, echauffementGeneral: 300, echauffementPremier: 180, echauffementSuivant: 90 },
+    // Fractionné : 3 min faciles, 5 × (30 s rapide / 1 min 30 facile), 2 min de retour au calme
+    fractionne: [{ nom: 'Échauffement facile', d: 180 }]
+      .concat([1, 2, 3, 4, 5].reduce(function (acc, i) {
+        return acc.concat([{ nom: 'Rapide ' + i + '/5', d: 30, intense: true }, { nom: 'Facile', d: 90 }]);
+      }, []))
+      .concat([{ nom: 'Retour au calme', d: 120 }])
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = PROGRAMME;
+  else racine.FORGE_PROGRAMME = PROGRAMME;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* Forge — logique pure (aucun accès à l'écran ni au stockage) */
+(function (racine) {
+  'use strict';
+  const P = (typeof module !== 'undefined' && module.exports) ? require('./programme.js') : racine.FORGE_PROGRAMME;
+  const JOUR = 864e5;
+  const TYPES_CYCLE = P.cycle;
+
+  // ---------- Outils ----------
+  function ex(id) { return P.exos[id]; }
+  function unite(id) { return (ex(id) && ex(id).unite) || 'kg'; }
+  function avecCharge(id) { const u = unite(id); return u === 'kg' || u === 'aide'; }
+  function arrondi2(x) { return Math.round(x * 100) / 100; }
+  function arrondiBas(x, pas) { return arrondi2(Math.floor(x / pas + 1e-9) * pas); }
+  function arrondiHaut(x, pas) { return arrondi2(Math.ceil(x / pas - 1e-9) * pas); }
+  function e1rm(kg, reps) { return kg * (1 + reps / 30); } // formule d'Epley (estimation)
+  function debutJour(ts) { const d = new Date(ts); d.setHours(0, 0, 0, 0); return d.getTime(); }
+  function joursEntre(a, b) { return Math.round((debutJour(b) - debutJour(a)) / JOUR); }
+  function debutSemaine(ts) { const d = new Date(ts); const j = (d.getDay() + 6) % 7; d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - j); return d.getTime(); }
+  function estEntrainement(s) { return s && s.type !== 'CARDIO'; }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+  function prescription(base, actuel) {
+    const b = ex(base), a = ex(actuel) || b;
+    return { reps: a.reps || b.reps, rir: a.rir || b.rir || [1, 2], unite: a.unite || 'kg' };
+  }
+  function rirCible(base, actuel, calibration) {
+    return calibration ? [2, 3] : prescription(base, actuel).rir;
+  }
+  function pasDe(id, prefs) { const p = prefs && prefs.pas && prefs.pas[id]; return p || ex(id).pas || 2.5; }
+  function palierDe(id, prefs) { const p = prefs && prefs.paliers && prefs.paliers[id]; return p || ex(id).palier || pasDe(id, prefs); }
+
+  // ---------- Plan de séance ----------
+  function construirePlan(type, mode, reprise, prefs) {
+    const def = P.seances[type];
+    let slots = def.slots.map(function (s, i) {
+      return {
+        idx: i,
+        exs: s.exs.map(function (b) {
+          const alt = ex(b).alt;
+          const actuel = (prefs && prefs.altDefaut && prefs.altDefaut[b] && alt) ? alt : b;
+          return { base: b, actuel: actuel, series: [] };
+        }),
+        nbSeries: s.series,
+        repos: s.repos,
+        saute: false
+      };
+    });
+    if (mode === 'express' && type !== 'BONUS') {
+      slots = slots.slice(0, 4);
+      slots.forEach(function (s) { s.nbSeries = Math.min(s.nbSeries, 3); s.repos = s.exs.length > 1 ? 60 : 90; });
+    }
+    if (mode === 'allegee') slots.forEach(function (s) { s.nbSeries = Math.max(1, Math.round(s.nbSeries * 2 / 3)); });
+    if (reprise && reprise.maxSeries) slots.forEach(function (s) { s.nbSeries = Math.min(s.nbSeries, reprise.maxSeries); });
+    return slots;
+  }
+
+  function nbSeriesPlan(slots) {
+    return slots.reduce(function (t, s) { return t + s.nbSeries * s.exs.length; }, 0);
+  }
+
+  // Modèle de durée de l'étape 4 : échauffement, installation, séries, repos entre séries, transitions de superset
+  function dureeEstimee(slots, type) {
+    const R = P.duree;
+    let t = R.echauffementGeneral;
+    slots.forEach(function (s, i) {
+      const gros = s.exs.some(function (e) { return ex(e.actuel).gros; });
+      if (gros) t += (i === 0 ? R.echauffementPremier : R.echauffementSuivant);
+      t += R.installation;
+      s.exs.forEach(function (e) { t += s.nbSeries * (ex(e.actuel).gros ? R.serieGros : R.serieIso); });
+      t += Math.max(0, s.nbSeries - 1) * s.repos;
+      if (s.exs.length > 1) t += s.nbSeries * R.transition;
+    });
+    if (type === 'BONUS') t += (P.seances.BONUS.cardioMin || 0) * 60;
+    return t / 60;
+  }
+
+  // ---------- Cycle, semaine, bloc ----------
+  function trier(seances) { return seances.slice().sort(function (a, b) { return a.debut - b.debut; }); }
+
+  function prochainType(seances) {
+    for (let i = seances.length - 1; i >= 0; i--) {
+      const k = TYPES_CYCLE.indexOf(seances[i].type);
+      if (k >= 0) return TYPES_CYCLE[(k + 1) % TYPES_CYCLE.length];
+    }
+    return TYPES_CYCLE[0];
+  }
+
+  function seancesSemaine(seances, now) {
+    const d = debutSemaine(now);
+    return seances.filter(function (s) { return s.debut >= d && s.debut < d + 7 * JOUR; });
+  }
+
+  function infoSemaine(seances, now) {
+    const semaine = seancesSemaine(seances, now);
+    const entr = semaine.filter(estEntrainement);
+    const cycle = entr.filter(function (s) { return TYPES_CYCLE.indexOf(s.type) >= 0; });
+    const bonus = entr.filter(function (s) { return s.type === 'BONUS'; });
+    const d = debutSemaine(now);
+    const jours = [];
+    for (let i = 0; i < 7; i++) {
+      const j0 = new Date(d); j0.setDate(j0.getDate() + i);
+      const t0 = j0.getTime();
+      const j1 = new Date(t0); j1.setDate(j1.getDate() + 1);
+      const duJour = semaine.filter(function (s) { return s.debut >= t0 && s.debut < j1.getTime(); });
+      jours.push({
+        debut: t0,
+        entrainement: duJour.some(estEntrainement),
+        cardio: duJour.some(function (s) { return s.type === 'CARDIO' || !!s.cardio; }),
+        aujourdhui: debutJour(now) === t0
+      });
+    }
+    return { nbEntrainements: entr.length, nbCycle: cycle.length, bonusFait: bonus.length > 0, jours: jours };
+  }
+
+  function suggererBonus(seances, now) {
+    const s = infoSemaine(seances, now);
+    return s.nbCycle >= 4 && !s.bonusFait;
+  }
+
+  // 3e jour d'affilée ? (la stratégie dit : deux jours d'affilée OK, trois mieux vaut éviter)
+  function troisiemeJourDaffilee(seances, now) {
+    const entr = seances.filter(estEntrainement);
+    const jours = {};
+    entr.forEach(function (s) { jours[debutJour(s.debut)] = true; });
+    const aujourd = debutJour(now);
+    const hier = new Date(aujourd); hier.setDate(hier.getDate() - 1);
+    const avantHier = new Date(aujourd); avantHier.setDate(avantHier.getDate() - 2);
+    return !!(jours[hier.getTime()] && jours[avantHier.getTime()]);
+  }
+
+  function infoBloc(kv, now) {
+    const num = (kv && kv.blocNum) || P.bloc;
+    if (!kv || !kv.blocDebut) return { num: num, semaine: 1, calibration: P.semainesCalibration > 0, termine: false, debut: null };
+    const sem = Math.floor((debutJour(now) - debutJour(kv.blocDebut)) / (7 * JOUR)) + 1;
+    return { num: num, semaine: sem, calibration: sem <= P.semainesCalibration, termine: sem > P.semaines, debut: kv.blocDebut };
+  }
+
+  // ---------- Reprise après une pause (protocole de l'étape 4) ----------
+  function repriseForte(raison) {
+    return {
+      raison: raison,
+      etiquette: 'Reprise prudente (1/3) : charges −20 %, 2 séries max',
+      pct: 0.8, maxSeries: 2,
+      restantes: [
+        { etiquette: 'Reprise prudente (2/3) : charges −20 %, 2 séries max', pct: 0.8, maxSeries: 2 },
+        { etiquette: 'Reprise prudente (3/3) : charges −10 %, 3 séries max', pct: 0.9, maxSeries: 3 }
+      ]
+    };
+  }
+
+  function calculerReprise(seances, kv, now) {
+    if (kv && kv.reprise && kv.reprise.etapes && kv.reprise.etapes.length) {
+      const e = kv.reprise.etapes[0];
+      return { raison: kv.reprise.raison || 'suite du protocole', etiquette: e.etiquette, pct: e.pct, maxSeries: e.maxSeries, restantes: kv.reprise.etapes.slice(1) };
+    }
+    if (kv && kv.malade) return repriseForte('maladie');
+    const entr = seances.filter(estEntrainement);
+    if (!entr.length) return null;
+    const derniere = entr.reduce(function (m, s) { return Math.max(m, s.fin || s.debut); }, 0);
+    const j = joursEntre(derniere, now);
+    if (j > 28) return repriseForte(j + ' jours de pause');
+    if (j >= 14) return { raison: j + ' jours de pause', etiquette: 'Reprise après ' + j + ' jours : charges −10 %, 3 séries max', pct: 0.9, maxSeries: 3, restantes: [] };
+    if (j >= 7) return { raison: j + ' jours de pause', etiquette: 'Après ' + j + ' jours de pause : vise RIR 3 à chaque exercice aujourd\'hui', rirPlus: true, restantes: [] };
+    return null;
+  }
+
+  // ---------- Historique et suggestions ----------
+  function historiqueEx(seances, exId) {
+    const res = [];
+    seances.forEach(function (s) {
+      if (!s.exos) return;
+      const sets = [];
+      let prevues = 0;
+      s.exos.forEach(function (e) {
+        const mes = e.series.filter(function (x) { return x.exId === exId; });
+        if (mes.length) { mes.forEach(function (x) { sets.push(x); }); prevues = Math.max(prevues, e.prevues || 0); }
+      });
+      if (sets.length) res.push({ seance: s, sets: sets, prevues: prevues || sets.length });
+    });
+    return res;
+  }
+
+  function chargeTravail(sets) {
+    const freq = {};
+    sets.forEach(function (s) { if (s.kg != null) freq[s.kg] = (freq[s.kg] || 0) + 1; });
+    let best = null, n = -1;
+    Object.keys(freq).forEach(function (k) {
+      const v = parseFloat(k);
+      if (freq[k] > n || (freq[k] === n && v > best)) { best = v; n = freq[k]; }
+    });
+    return best;
+  }
+
+  function setsDuJour(enCours, exId) {
+    const res = [];
+    if (!enCours || !enCours.slots) return res;
+    enCours.slots.forEach(function (s) { s.exs.forEach(function (e) { e.series.forEach(function (x) { if (x.exId === exId) res.push(x); }); }); });
+    return res;
+  }
+
+  // ctx : { seances, enCours, prefs, calibration, reprise }
+  function suggestion(exId, base, serieIdx, ctx) {
+    const e = ex(exId);
+    const pr = prescription(base, exId);
+    const u = pr.unite;
+    const hist = historiqueEx(ctx.seances || [], exId);
+    const dern = hist.length ? hist[hist.length - 1] : null;
+    const pas = pasDe(exId, ctx.prefs);
+    const palier = palierDe(exId, ctx.prefs);
+    let kg = null, modele = null, palierMonte = false, source;
+    if (dern) {
+      source = 'historique';
+      const S = dern.sets;
+      if (u === 'kg' || u === 'aide') {
+        const L = chargeTravail(S);
+        const toutesAuMax = S.length >= dern.prevues && S.every(function (s) { return (s.reps || 0) >= pr.reps[1]; });
+        const rirDernier = S[S.length - 1].rir;
+        const rirOk = rirDernier == null || rirDernier >= pr.rir[0];
+        if (!ctx.calibration && !(ctx.reprise && ctx.reprise.pct) && toutesAuMax && rirOk && L != null) {
+          kg = u === 'aide' ? Math.max(0, arrondi2(L - palier)) : arrondi2(L + palier);
+          palierMonte = true;
+        } else {
+          kg = L;
+          modele = S.map(function (s) { return s.reps; });
+        }
+      } else if (u === 'sec') {
+        modele = S.map(function (s) { return s.sec; });
+      } else {
+        modele = S.map(function (s) { return s.reps; });
+      }
+    } else if (u === 'kg' || u === 'aide') {
+      kg = e.depart != null ? e.depart : null;
+      source = e.depart != null ? 'depart' : 'trouver';
+    } else {
+      source = 'depart';
+    }
+    if (ctx.reprise && ctx.reprise.pct && kg != null) {
+      kg = u === 'aide' ? arrondiHaut(kg * (2 - ctx.reprise.pct), pas) : arrondiBas(kg * ctx.reprise.pct, pas);
+    }
+    const faits = setsDuJour(ctx.enCours, exId);
+    if (faits.length && (u === 'kg' || u === 'aide') && faits[faits.length - 1].kg != null) kg = faits[faits.length - 1].kg;
+    let val;
+    if (palierMonte) val = pr.reps[0];
+    else if (modele && modele.length) val = modele[Math.min(serieIdx, modele.length - 1)];
+    if (val == null || !(val >= 1)) val = pr.reps[0];
+    return { kg: kg == null ? null : arrondi2(kg), val: val, unite: u, palier: palierMonte ? palier : 0, source: source, pas: pas };
+  }
+
+  // Score d'une séance pour un exercice (pour repérer baisse et stagnation)
+  function scoreSets(sets, u) {
+    if (u === 'kg') return sets.reduce(function (m, s) { return Math.max(m, s.kg != null && s.reps ? e1rm(s.kg, s.reps) : 0); }, 0);
+    if (u === 'sec') return sets.reduce(function (t, s) { return t + (s.sec || 0); }, 0);
+    if (u === 'pdc') return sets.reduce(function (t, s) { return t + (s.reps || 0); }, 0);
+    return null;
+  }
+
+  // Règles de la stratégie : baisse 2 séances de suite / stagnation 3 séances de suite
+  function noteCoach(seances, exId) {
+    const u = unite(exId);
+    if (u === 'aide') return null;
+    const h = historiqueEx(seances, exId);
+    if (h.length < 3) return null;
+    const sc = h.map(function (x) { return scoreSets(x.sets, u); });
+    const n = sc.length;
+    if (sc[n - 1] < sc[n - 2] - 1e-9 && sc[n - 2] < sc[n - 3] - 1e-9) {
+      return { type: 'baisse', texte: 'En baisse 2 séances de suite : garde la charge et regarde ton sommeil, ton stress et ton alimentation.' };
+    }
+    if (n >= 4) {
+      const ref = sc[n - 4];
+      if (Math.max(sc[n - 1], sc[n - 2], sc[n - 3]) <= ref + 1e-9) {
+        return { type: 'stagnation', texte: 'Pas de progrès depuis 3 séances : baisse la charge de 10 % et remonte, ou passe à la variante.' };
+      }
+    }
+    return null;
+  }
+
+  // ---------- Position dans la séance en cours ----------
+  function etatSlot(s) {
+    if (s.saute) return { fini: true, tour: 0, ex: 0 };
+    if (s.exs.length === 1) {
+      const n = s.exs[0].series.length;
+      return { fini: n >= s.nbSeries, tour: n, ex: 0 };
+    }
+    const n0 = s.exs[0].series.length, n1 = s.exs[1].series.length;
+    const tour = Math.min(n0, n1);
+    return { fini: tour >= s.nbSeries, tour: tour, ex: n0 > n1 ? 1 : 0 };
+  }
+
+  function positionCourante(ec) {
+    if (!ec || !ec.slots || !ec.slots.length) return null;
+    const n = ec.slots.length;
+    const depart = ec.pos || 0;
+    for (let k = 0; k < n; k++) {
+      const i = (depart + k) % n;
+      const st = etatSlot(ec.slots[i]);
+      if (!st.fini) return { slot: i, ex: st.ex, tour: st.tour };
+    }
+    return null;
+  }
+
+  function positionVerite(type, slots) {
+    const def = P.seances[type];
+    const prefs = (def && def.verite) || [];
+    for (let p = 0; p < prefs.length; p++) {
+      for (let i = 0; i < slots.length; i++) {
+        for (let j = 0; j < slots[i].exs.length; j++) {
+          const e = slots[i].exs[j];
+          if (e.base === prefs[p] || e.actuel === prefs[p]) return { slot: i, ex: j };
+        }
+      }
+    }
+    for (let i = 0; i < slots.length; i++) {
+      for (let j = 0; j < slots[i].exs.length; j++) {
+        const x = ex(slots[i].exs[j].actuel);
+        if (x.guide && !x.pasEchec && avecCharge(slots[i].exs[j].actuel)) return { slot: i, ex: j };
+      }
+    }
+    return null;
+  }
+
+  // ---------- Statistiques ----------
+  function statsSeance(ec, seancesAvant) {
+    let faites = 0, prevues = 0, tonnage = 0;
+    const records = [];
+    (ec.slots || []).forEach(function (s) {
+      s.exs.forEach(function (e) {
+        prevues += s.nbSeries;
+        faites += e.series.length;
+        e.series.forEach(function (x) { if (x.kg != null && x.reps && unite(x.exId) === 'kg') tonnage += x.kg * x.reps; });
+      });
+    });
+    P.reperes.forEach(function (id) {
+      const today = setsDuJour(ec, id).filter(function (x) { return x.kg != null && x.reps; });
+      if (!today.length) return;
+      const best = today.reduce(function (m, x) { return e1rm(x.kg, x.reps) > e1rm(m.kg, m.reps) ? x : m; });
+      const avant = historiqueEx(seancesAvant, id);
+      let bestAvant = 0;
+      avant.forEach(function (h) { h.sets.forEach(function (x) { if (x.kg != null && x.reps) bestAvant = Math.max(bestAvant, e1rm(x.kg, x.reps)); }); });
+      if (avant.length && e1rm(best.kg, best.reps) > bestAvant + 1e-9) records.push({ exId: id, kg: best.kg, reps: best.reps, e1rm: e1rm(best.kg, best.reps) });
+    });
+    return { faites: faites, prevues: prevues, tonnage: Math.round(tonnage), records: records };
+  }
+
+  function courbeRepere(seances, exId) {
+    return historiqueEx(seances, exId).map(function (h) {
+      let best = null;
+      h.sets.forEach(function (x) { if (x.kg != null && x.reps && (!best || e1rm(x.kg, x.reps) > e1rm(best.kg, best.reps))) best = x; });
+      return best ? { t: h.seance.debut, e1rm: e1rm(best.kg, best.reps), kg: best.kg, reps: best.reps } : null;
+    }).filter(Boolean);
+  }
+
+  function testsVerite(seances) {
+    const res = [];
+    seances.forEach(function (s) {
+      (s.exos || []).forEach(function (e) {
+        e.series.forEach(function (x) { if (x.verite) res.push({ t: x.t || s.debut, exId: x.exId, annonce: x.verite.annonce, plus: x.verite.plus, ecart: x.verite.plus - x.verite.annonce }); });
+      });
+    });
+    return res;
+  }
+
+  function moyenne(arr) { return arr.length ? arr.reduce(function (a, b) { return a + b; }, 0) / arr.length : null; }
+
+  function bilan(seances, debut, fin) {
+    const sel = seances.filter(function (s) { return s.debut >= debut && s.debut < fin; });
+    const entr = sel.filter(estEntrainement);
+    const semaines = (fin - debut) / (7 * JOUR);
+    const parType = {}, parMode = {};
+    entr.forEach(function (s) { parType[s.type] = (parType[s.type] || 0) + 1; parMode[s.mode] = (parMode[s.mode] || 0) + 1; });
+    const series = {};
+    Object.keys(P.groupes).forEach(function (g) { series[g] = 0; });
+    entr.forEach(function (s) {
+      s.exos.forEach(function (e) { e.series.forEach(function (x) { const g = ex(x.exId) && ex(x.exId).groupe; if (g) series[g] += 1; }); });
+    });
+    const volume = Object.keys(P.groupes).map(function (g) {
+      const parSem = series[g] / semaines;
+      return { groupe: g, nom: P.groupes[g].nom, total: series[g], parSemaine: parSem, repere3: P.groupes[g].repere3, cible: P.groupes[g].cible, sousMinimum: parSem < P.minimumSeriesSemaine - 1e-9 };
+    });
+    const avantDebut = debut - (fin - debut);
+    const reperes = P.reperes.map(function (id) {
+      const pts = courbeRepere(seances, id);
+      const now = pts.filter(function (p) { return p.t >= debut && p.t < fin; });
+      const avant = pts.filter(function (p) { return p.t >= avantDebut && p.t < debut; });
+      const best = function (arr) { return arr.reduce(function (m, p) { return (!m || p.e1rm > m.e1rm) ? p : m; }, null); };
+      const b = best(now), a = best(avant);
+      return { exId: id, nom: ex(id).nom, actuel: b, avant: a, evolution: (b && a) ? (b.e1rm / a.e1rm - 1) : null };
+    });
+    const verites = testsVerite(sel);
+    const durees = entr.filter(function (s) { return s.fin && s.fin > s.debut; }).map(function (s) { return (s.fin - s.debut) / 60000; });
+    let cardioMin = 0, cardioNb = 0;
+    sel.forEach(function (s) { if (s.cardio && s.cardio.minutes) { cardioMin += s.cardio.minutes; cardioNb += 1; } });
+    return {
+      debut: debut, fin: fin, semaines: semaines,
+      nbSeances: entr.length, parSemaine: entr.length / semaines, parType: parType, parMode: parMode,
+      volume: volume, reperes: reperes,
+      verite: { nb: verites.length, ecartMoyen: moyenne(verites.map(function (v) { return v.ecart; })) },
+      dureeMoyenne: moyenne(durees), cardio: { nb: cardioNb, minutes: cardioMin }
+    };
+  }
+
+  function bilanDu(seances, kv, now) {
+    const entr = seances.filter(estEntrainement);
+    if (!entr.length) return false;
+    const ref = (kv && kv.dernierBilan) || entr[0].debut;
+    return now - ref >= 14 * JOUR;
+  }
+
+  // ---------- Export / import ----------
+  function nbFr(x) { return x == null ? '' : String(arrondi2(x)).replace('.', ','); }
+  function champCSV(v) {
+    const s = v == null ? '' : String(v);
+    return /[;"\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function deuxChiffres(n) { return (n < 10 ? '0' : '') + n; }
+  function dateISOLocale(ts) { const d = new Date(ts); return d.getFullYear() + '-' + deuxChiffres(d.getMonth() + 1) + '-' + deuxChiffres(d.getDate()); }
+  function heureLocale(ts) { const d = new Date(ts); return deuxChiffres(d.getHours()) + ':' + deuxChiffres(d.getMinutes()); }
+
+  function versCSV(seances) {
+    const tete = ['date', 'heure', 'seance', 'mode', 'bloc', 'semaine_bloc', 'exercice', 'variante', 'serie', 'charge_kg', 'aide_kg', 'reps', 'secondes', 'rir', 'test_verite_rir_annonce', 'test_verite_reps_en_plus', 'duree_seance_min', 'cardio', 'cardio_min', 'note'];
+    const lignes = [tete.join(';')];
+    trier(seances).forEach(function (s) {
+      const commun = function (exo, variante, n, x) {
+        const u = x ? unite(x.exId) : null;
+        return [
+          dateISOLocale(s.debut), heureLocale(s.debut), s.type, s.mode || '', s.bloc || '', s.semaineBloc || '',
+          exo, variante, n,
+          x && u === 'kg' ? nbFr(x.kg) : '', x && u === 'aide' ? nbFr(x.kg) : '',
+          x && x.reps != null ? x.reps : '', x && x.sec != null ? x.sec : '',
+          x && x.rir != null ? x.rir : '',
+          x && x.verite ? x.verite.annonce : '', x && x.verite ? x.verite.plus : '',
+          s.fin ? Math.round((s.fin - s.debut) / 60000) : '',
+          s.cardio ? s.cardio.type : '', s.cardio ? s.cardio.minutes : '', s.note || ''
+        ].map(champCSV).join(';');
+      };
+      let ecrit = false;
+      (s.exos || []).forEach(function (e) {
+        e.series.forEach(function (x, i) {
+          lignes.push(commun(ex(x.exId).nom, x.exId === e.base ? 'principal' : 'alternative', i + 1, x));
+          ecrit = true;
+        });
+      });
+      if (!ecrit) lignes.push(commun(s.type === 'CARDIO' ? 'Cardio' : '', '', '', null));
+    });
+    return '\ufeff' + lignes.join('\r\n') + '\r\n';
+  }
+
+  function versSauvegarde(seances, kv, version, now) {
+    const kvCopie = clone(kv || {});
+    return JSON.stringify({ app: 'Forge', format: 1, version: version, programme: P.version, exporte: new Date(now).toISOString(), kv: kvCopie, seances: trier(seances) }, null, 1);
+  }
+
+  function lireSauvegarde(texte) {
+    let d;
+    try { d = JSON.parse(texte); } catch (e) { return { erreur: "Ce fichier n'est pas une sauvegarde lisible." }; }
+    if (!d || d.app !== 'Forge' || !Array.isArray(d.seances)) return { erreur: "Ce fichier n'est pas une sauvegarde de Forge." };
+    const ok = d.seances.filter(function (s) { return s && typeof s.id === 'string' && typeof s.debut === 'number' && typeof s.type === 'string'; });
+    return { seances: ok, kv: d.kv || {}, version: d.version || '' };
+  }
+
+  function fusionner(seancesLocales, kvLocal, sauvegarde) {
+    const ids = {};
+    seancesLocales.forEach(function (s) { ids[s.id] = true; });
+    const ajout = sauvegarde.seances.filter(function (s) { return !ids[s.id]; });
+    const kv = clone(kvLocal || {});
+    const k2 = sauvegarde.kv || {};
+    const vide = seancesLocales.length === 0;
+    ['reglages', 'prefs'].forEach(function (k) {
+      if (k2[k]) kv[k] = vide ? clone(k2[k]) : Object.assign({}, clone(k2[k]), kv[k] || {});
+    });
+    if (k2.prefs && kv.prefs) {
+      ['altDefaut', 'paliers', 'pas'].forEach(function (k) { kv.prefs[k] = Object.assign({}, k2.prefs[k] || {}, (kvLocal && kvLocal.prefs && kvLocal.prefs[k]) || {}); });
+    }
+    if (k2.blocDebut && (!kv.blocDebut || k2.blocDebut < kv.blocDebut)) kv.blocDebut = k2.blocDebut;
+    if (k2.blocNum && (!kv.blocNum || k2.blocNum > kv.blocNum)) kv.blocNum = k2.blocNum;
+    if (k2.dernierBilan && (!kv.dernierBilan || k2.dernierBilan > kv.dernierBilan)) kv.dernierBilan = k2.dernierBilan;
+    if (vide && k2.reprise) kv.reprise = k2.reprise;
+    return { seances: trier(seancesLocales.concat(ajout)), ajout: ajout, kv: kv };
+  }
+
+  const L = {
+    JOUR: JOUR, P: P, ex: ex, unite: unite, avecCharge: avecCharge, arrondi2: arrondi2, arrondiBas: arrondiBas, arrondiHaut: arrondiHaut,
+    e1rm: e1rm, debutJour: debutJour, joursEntre: joursEntre, debutSemaine: debutSemaine, estEntrainement: estEntrainement, clone: clone,
+    prescription: prescription, rirCible: rirCible, pasDe: pasDe, palierDe: palierDe,
+    construirePlan: construirePlan, nbSeriesPlan: nbSeriesPlan, dureeEstimee: dureeEstimee,
+    trier: trier, prochainType: prochainType, seancesSemaine: seancesSemaine, infoSemaine: infoSemaine, suggererBonus: suggererBonus,
+    troisiemeJourDaffilee: troisiemeJourDaffilee, infoBloc: infoBloc, calculerReprise: calculerReprise, repriseForte: repriseForte,
+    historiqueEx: historiqueEx, chargeTravail: chargeTravail, setsDuJour: setsDuJour, suggestion: suggestion, noteCoach: noteCoach,
+    etatSlot: etatSlot, positionCourante: positionCourante, positionVerite: positionVerite,
+    statsSeance: statsSeance, courbeRepere: courbeRepere, testsVerite: testsVerite, moyenne: moyenne, bilan: bilan, bilanDu: bilanDu,
+    versCSV: versCSV, versSauvegarde: versSauvegarde, lireSauvegarde: lireSauvegarde, fusionner: fusionner, dateISOLocale: dateISOLocale
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = L;
+  else racine.ForgeLogique = L;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* Forge — état de l'appli et actions (aucun accès direct à l'écran) */
+(function (racine) {
+  'use strict';
+  const L = (typeof module !== 'undefined' && module.exports) ? require('./logique.js') : racine.ForgeLogique;
+  const P = L.P;
+
+  function kvDefaut() {
+    return {
+      reglages: { son: true, ecran: true },
+      prefs: { altDefaut: {}, paliers: {}, pas: {} },
+      enCours: null, reprise: null, malade: false,
+      blocNum: P.bloc, blocDebut: null, dernierBilan: null, derniereSauvegarde: null, installMasque: false
+    };
+  }
+
+  function creer(store, version) {
+    const etat = {
+      seances: [], kv: kvDefaut(), vue: 'aujourdhui', params: {}, feuille: null, toast: null,
+      maj: false, autonome: true, stockage: '', persistant: null, calc: {}, version: version || ''
+    };
+
+    function ecrire(k) { return store.ecrireKV(k, etat.kv[k] === undefined ? null : L.clone(etat.kv[k])); }
+    function ec() { return etat.kv.enCours; }
+
+    const C = {
+      etat: etat,
+
+      init: async function (now) {
+        const d = await store.chargerTout();
+        etat.seances = L.trier(d.seances || []);
+        const kv = d.kv || {};
+        const base = kvDefaut();
+        Object.keys(kv).forEach(function (k) { base[k] = kv[k]; });
+        base.reglages = Object.assign(kvDefaut().reglages, kv.reglages || {});
+        base.prefs = Object.assign(kvDefaut().prefs, kv.prefs || {});
+        etat.kv = base;
+        if ((etat.kv.blocNum || 0) < P.bloc) {
+          etat.kv.blocNum = P.bloc; etat.kv.blocDebut = null;
+          await ecrire('blocNum'); await ecrire('blocDebut');
+        }
+        const e = ec();
+        if (e) etat.vue = e.etape === 'fin' ? 'fin' : (e.etape === 'cardio' ? 'cardio' : 'seance');
+        C.preparer(now);
+      },
+
+      // Calcule ce dont les écrans ont besoin
+      preparer: function (now) {
+        const s = etat.seances, kv = etat.kv;
+        const reprise = L.calculerReprise(s, kv, now);
+        const durees = {};
+        ['A', 'B', 'C', 'BONUS'].forEach(function (t) {
+          const r = t === 'BONUS' ? null : reprise;
+          durees[t] = {};
+          ['normal', 'express', 'allegee'].forEach(function (m) {
+            const plan = L.construirePlan(t, m, r, kv.prefs);
+            durees[t][m] = { minutes: L.dureeEstimee(plan, t), series: L.nbSeriesPlan(plan) };
+          });
+        });
+        const entr = s.filter(L.estEntrainement);
+        etat.calc = {
+          bloc: L.infoBloc(kv, now),
+          reprise: reprise,
+          prochain: L.prochainType(s),
+          semaine: L.infoSemaine(s, now),
+          bonus: L.suggererBonus(s, now),
+          durees: durees,
+          bilanDu: L.bilanDu(s, kv, now),
+          troisJours: L.troisiemeJourDaffilee(s, now),
+          derniere: entr.length ? entr[entr.length - 1] : null
+        };
+        if (etat.toast && etat.toast.jusqua < now) etat.toast = null;
+        C.assurerBrouillon();
+      },
+
+      positionCourante: function () { return L.positionCourante(ec()); },
+
+      assurerBrouillon: function () {
+        const e0 = ec();
+        if (!e0 || e0.etape !== 'seance' || !e0.slots) return null;
+        const p = L.positionCourante(e0);
+        if (!p) { e0.brouillon = null; return null; }
+        const s = e0.slots[p.slot], e = s.exs[p.ex];
+        const cle = p.slot + ':' + p.ex + ':' + p.tour + ':' + e.actuel;
+        if (e0.brouillon && e0.brouillon.cle === cle) return e0.brouillon;
+        const sug = L.suggestion(e.actuel, e.base, p.tour, { seances: etat.seances, enCours: e0, prefs: etat.kv.prefs, calibration: e0.calibration, reprise: e0.reprise });
+        const dernier = p.tour === s.nbSeries - 1;
+        const test = dernier && !e0.veriteFaite && e0.verite && e0.verite.slot === p.slot && e0.verite.ex === p.ex;
+        e0.brouillon = {
+          cle: cle, kg: sug.kg, val: sug.val, rir: (e0.reprise && e0.reprise.rirPlus) ? 3 : 2,
+          verite: test ? { actif: true, annonce: 2, plus: 0 } : null,
+          palier: sug.palier, source: sug.source, pas: sug.pas
+        };
+        return e0.brouillon;
+      },
+
+      toast: function (texte, now) { etat.toast = { texte: texte, jusqua: now + 2600 }; },
+
+      aller: function (vue, params) { etat.vue = vue; etat.params = params || {}; etat.feuille = null; },
+      ouvrirFeuille: function (nom) { etat.feuille = nom; },
+      fermerFeuille: function () { etat.feuille = null; },
+
+      // ---------- Séance ----------
+      demarrer: async function (type, mode, now) {
+        if (ec()) { etat.vue = ec().etape === 'fin' ? 'fin' : 'seance'; return; }
+        if (!P.seances[type]) return;
+        const bloc = L.infoBloc(etat.kv, now);
+        const reprise = type === 'BONUS' ? null : L.calculerReprise(etat.seances, etat.kv, now);
+        const slots = L.construirePlan(type, mode, reprise, etat.kv.prefs);
+        etat.kv.enCours = {
+          id: 's' + now.toString(36) + Math.floor(Math.random() * 1e6).toString(36),
+          type: type, mode: mode, debut: now, fin: null,
+          bloc: bloc.num, semaineBloc: bloc.semaine, calibration: bloc.calibration, reprise: reprise,
+          slots: slots, pos: 0, brouillon: null, edition: null,
+          reposFin: null, reposDuree: 0, reposSignale: false, enchaine: false,
+          verite: L.positionVerite(type, slots), veriteFaite: false,
+          cardio: null, cardioChoix: null, note: '', etape: 'seance', minuteur: null
+        };
+        etat.vue = 'seance'; etat.feuille = null;
+        C.assurerBrouillon();
+        await ecrire('enCours');
+      },
+
+      cible: function () {
+        const e0 = ec();
+        if (!e0) return null;
+        return e0.edition || C.assurerBrouillon();
+      },
+
+      exIdCible: function () {
+        const e0 = ec();
+        if (!e0) return null;
+        if (e0.edition) return e0.edition.exId;
+        const p = L.positionCourante(e0);
+        return p ? e0.slots[p.slot].exs[p.ex].actuel : null;
+      },
+
+      pas: async function (champ, d) {
+        const c = C.cible(), exId = C.exIdCible();
+        if (!c || !exId) return;
+        const u = L.unite(exId);
+        if (champ === 'kg') {
+          const pas = L.pasDe(exId, etat.kv.prefs);
+          if (c.kg == null) { const e = L.ex(exId); c.kg = e.trouver || e.depart || pas * 4; }
+          else c.kg = Math.max(0, L.arrondi2(c.kg + d * pas));
+        } else if (champ === 'val') {
+          const step = u === 'sec' ? 5 : 1;
+          c.val = Math.max(1, (c.val || 0) + d * step);
+        } else if (champ === 'plus' && c.verite) {
+          c.verite.plus = Math.max(0, Math.min(30, c.verite.plus + d));
+        }
+        await ecrire('enCours');
+      },
+
+      choisir: async function (champ, v) {
+        const c = C.cible();
+        if (!c) return;
+        if (champ === 'rir') c.rir = v;
+        else if (champ === 'annonce' && c.verite) c.verite.annonce = v;
+        else if (champ === 'verite' && c.verite) c.verite.actif = !c.verite.actif;
+        await ecrire('enCours');
+      },
+
+      saisir: async function (champ, texte) {
+        const c = C.cible();
+        if (!c) return;
+        const t = String(texte || '').replace(',', '.').trim();
+        const v = parseFloat(t);
+        if (champ === 'kg') c.kg = (t === '' || !isFinite(v) || v < 0) ? null : L.arrondi2(v);
+        else if (champ === 'val' && isFinite(v) && v >= 1) c.val = Math.round(v);
+        await ecrire('enCours');
+      },
+
+      valider: async function (now) {
+        const e0 = ec();
+        if (!e0) return;
+        if (e0.edition) return C.enregistrerEdition();
+        const p = L.positionCourante(e0);
+        if (!p) return;
+        const br = C.assurerBrouillon();
+        const s = e0.slots[p.slot], e = s.exs[p.ex];
+        const u = L.unite(e.actuel);
+        if ((u === 'kg' || u === 'aide') && br.kg == null) { C.toast("Indique d'abord la charge.", now); return; }
+        const set = { exId: e.actuel, t: now };
+        if (u === 'kg' || u === 'aide') set.kg = br.kg;
+        if (u === 'sec') set.sec = br.val; else set.reps = br.val;
+        if (p.tour === s.nbSeries - 1) {
+          if (br.verite && br.verite.actif) {
+            set.rir = br.verite.annonce;
+            set.verite = { annonce: br.verite.annonce, plus: br.verite.plus };
+            e0.veriteFaite = true;
+          } else {
+            set.rir = br.rir;
+          }
+        }
+        e.series.push(set);
+        e0.brouillon = null;
+        if (s.exs.length > 1 && p.ex === 0) {
+          e0.reposFin = null; e0.enchaine = true;
+        } else {
+          e0.enchaine = false;
+          if (L.etatSlot(s).fini) e0.pos = (p.slot + 1) % e0.slots.length;
+          if (L.positionCourante(e0)) { e0.reposFin = now + s.repos * 1000; e0.reposDuree = s.repos; e0.reposSignale = false; }
+          else e0.reposFin = null;
+        }
+        C.assurerBrouillon();
+        await ecrire('enCours');
+      },
+
+      editer: async function (slot, exi, serie) {
+        const e0 = ec();
+        const x = e0 && e0.slots[slot] && e0.slots[slot].exs[exi] && e0.slots[slot].exs[exi].series[serie];
+        if (!x) return;
+        e0.edition = { slot: slot, ex: exi, serie: serie, exId: x.exId, kg: x.kg == null ? null : x.kg, val: x.sec != null ? x.sec : x.reps, rir: x.rir == null ? null : x.rir };
+        await ecrire('enCours');
+      },
+
+      enregistrerEdition: async function () {
+        const e0 = ec();
+        const ed = e0 && e0.edition;
+        if (!ed) return;
+        const x = e0.slots[ed.slot].exs[ed.ex].series[ed.serie];
+        if (x) {
+          if (L.avecCharge(ed.exId)) x.kg = ed.kg;
+          if (L.unite(ed.exId) === 'sec') x.sec = ed.val; else x.reps = ed.val;
+          if (x.rir != null && ed.rir != null) x.rir = ed.rir;
+        }
+        e0.edition = null; e0.brouillon = null;
+        C.assurerBrouillon();
+        await ecrire('enCours');
+      },
+
+      annulerEdition: async function () { const e0 = ec(); if (!e0) return; e0.edition = null; await ecrire('enCours'); },
+
+      supprimerSerieEdition: async function () {
+        const e0 = ec();
+        const ed = e0 && e0.edition;
+        if (!ed) return;
+        e0.slots[ed.slot].exs[ed.ex].series.splice(ed.serie, 1);
+        e0.edition = null; e0.brouillon = null;
+        C.assurerBrouillon();
+        await ecrire('enCours');
+      },
+
+      alt: async function (slot, exi) {
+        const e0 = ec();
+        const e = e0 && e0.slots[slot] && e0.slots[slot].exs[exi];
+        if (!e) return;
+        const a = L.ex(e.base).alt;
+        if (!a) return;
+        e.actuel = e.actuel === e.base ? a : e.base;
+        e0.brouillon = null;
+        C.assurerBrouillon();
+        await ecrire('enCours');
+      },
+
+      allerSlot: async function (i) {
+        const e0 = ec();
+        if (!e0 || !e0.slots[i]) return;
+        e0.pos = i; e0.brouillon = null; e0.edition = null; etat.feuille = null;
+        C.assurerBrouillon();
+        await ecrire('enCours');
+      },
+
+      sauter: async function () {
+        const e0 = ec();
+        const p = L.positionCourante(e0);
+        if (!p) return;
+        e0.slots[p.slot].saute = true;
+        e0.pos = (p.slot + 1) % e0.slots.length;
+        e0.brouillon = null; e0.reposFin = null; e0.enchaine = false;
+        C.assurerBrouillon();
+        await ecrire('enCours');
+      },
+
+      reprendreSlot: async function (i) {
+        const e0 = ec();
+        if (!e0 || !e0.slots[i]) return;
+        e0.slots[i].saute = false;
+        return C.allerSlot(i);
+      },
+
+      reposAjuster: async function (d, now) {
+        const e0 = ec();
+        if (!e0 || !e0.reposFin) return;
+        e0.reposFin = Math.max(now, e0.reposFin + d * 1000);
+        e0.reposDuree = Math.max(1, e0.reposDuree + d);
+        e0.reposSignale = false;
+        await ecrire('enCours');
+      },
+
+      reposPasser: async function () { const e0 = ec(); if (!e0) return; e0.reposFin = null; e0.enchaine = false; await ecrire('enCours'); },
+
+      reposSignale: async function () { const e0 = ec(); if (!e0) return; e0.reposSignale = true; await ecrire('enCours'); },
+
+      terminer: async function (now) {
+        const e0 = ec();
+        if (!e0) return;
+        e0.etape = 'fin'; e0.fin = now; e0.reposFin = null; e0.edition = null;
+        if (e0.type === 'BONUS' && !e0.cardioChoix) { e0.cardio = { type: 'modere', minutes: P.seances.BONUS.cardioMin }; e0.cardioChoix = 'modere'; }
+        etat.vue = 'fin'; etat.feuille = null;
+        await ecrire('enCours');
+      },
+
+      retourSeance: async function () {
+        const e0 = ec();
+        if (!e0) return;
+        e0.etape = 'seance'; e0.fin = null;
+        etat.vue = 'seance';
+        C.assurerBrouillon();
+        await ecrire('enCours');
+      },
+
+      choisirCardio: async function (choix, now) {
+        const e0 = ec();
+        if (!e0) return;
+        e0.cardioChoix = choix;
+        if (choix === 'modere') e0.cardio = { type: 'modere', minutes: e0.type === 'BONUS' ? P.seances.BONUS.cardioMin : 20 };
+        else if (choix === 'aucun') e0.cardio = null;
+        else if (choix === 'fractionne') {
+          e0.etape = 'cardio';
+          e0.minuteur = { debut: null, pauseDepuis: null, pauseCumul: 0, phaseSignalee: -1 };
+          etat.vue = 'cardio';
+        }
+        await ecrire('enCours');
+      },
+
+      note: async function (texte) { const e0 = ec(); if (!e0) return; e0.note = String(texte || '').slice(0, 1000); await ecrire('enCours'); },
+
+      // ---------- Cardio seul et fractionné guidé ----------
+      cardioSeul: async function (type, minutes, now) {
+        if (ec()) { etat.vue = 'seance'; return; }
+        if (type === 'modere') {
+          const m = Math.max(1, Math.round(minutes || 20));
+          const rec = { id: 'c' + now.toString(36) + Math.floor(Math.random() * 1e6).toString(36), type: 'CARDIO', mode: 'cardio', debut: now - m * 60000, fin: now, exos: [], cardio: { type: 'modere', minutes: m }, note: '' };
+          etat.seances.push(rec); etat.seances = L.trier(etat.seances);
+          await store.sauverSeance(rec);
+          etat.feuille = null; etat.vue = 'aujourdhui';
+          C.toast('Cardio de ' + m + ' min enregistré.', now);
+          return;
+        }
+        etat.kv.enCours = {
+          id: 'c' + now.toString(36) + Math.floor(Math.random() * 1e6).toString(36),
+          type: 'CARDIO', mode: 'cardio', debut: now, fin: null, slots: [], etape: 'cardio', cardio: null, cardioChoix: 'fractionne', note: '',
+          minuteur: { debut: null, pauseDepuis: null, pauseCumul: 0, phaseSignalee: -1 }
+        };
+        etat.vue = 'cardio'; etat.feuille = null;
+        await ecrire('enCours');
+      },
+
+      minuteurEcoule: function (now) {
+        const m = ec() && ec().minuteur;
+        if (!m || !m.debut) return 0;
+        const pause = m.pauseCumul + (m.pauseDepuis ? now - m.pauseDepuis : 0);
+        return Math.max(0, (now - m.debut - pause) / 1000);
+      },
+
+      phaseCardio: function (sec) {
+        let t = 0;
+        const ph = P.fractionne;
+        for (let i = 0; i < ph.length; i++) {
+          if (sec < t + ph[i].d) return { index: i, phase: ph[i], reste: t + ph[i].d - sec, total: ph.reduce(function (a, b) { return a + b.d; }, 0) };
+          t += ph[i].d;
+        }
+        return { index: ph.length, phase: null, reste: 0, total: t };
+      },
+
+      cardioDemarrer: async function (now) {
+        const m = ec() && ec().minuteur;
+        if (!m) return;
+        if (!m.debut) m.debut = now;
+        else if (m.pauseDepuis) { m.pauseCumul += now - m.pauseDepuis; m.pauseDepuis = null; }
+        await ecrire('enCours');
+      },
+
+      cardioPause: async function (now) {
+        const m = ec() && ec().minuteur;
+        if (!m || !m.debut || m.pauseDepuis) return;
+        m.pauseDepuis = now;
+        await ecrire('enCours');
+      },
+
+      cardioPhaseSignalee: async function (i) { const m = ec() && ec().minuteur; if (m) { m.phaseSignalee = i; await ecrire('enCours'); } },
+
+      cardioArreter: async function (now, complet) {
+        const e0 = ec();
+        if (!e0) return;
+        const sec = complet ? P.fractionne.reduce(function (a, b) { return a + b.d; }, 0) : C.minuteurEcoule(now);
+        const minutes = Math.round(sec / 60);
+        e0.minuteur = null;
+        if (minutes >= 1) e0.cardio = { type: 'fractionne', minutes: minutes };
+        else if (e0.cardioChoix === 'fractionne') { e0.cardio = null; e0.cardioChoix = null; }
+        if (e0.type === 'CARDIO') {
+          if (!e0.cardio) { etat.kv.enCours = null; etat.vue = 'aujourdhui'; await ecrire('enCours'); C.toast('Cardio arrêté, rien à enregistrer.', now); return; }
+          e0.fin = now;
+          return C.enregistrer(now);
+        }
+        e0.etape = 'fin';
+        etat.vue = 'fin';
+        await ecrire('enCours');
+      },
+
+      enregistrer: async function (now) {
+        const e0 = ec();
+        if (!e0) return;
+        const rec = {
+          id: e0.id, type: e0.type, mode: e0.mode, debut: e0.debut, fin: e0.fin || now,
+          bloc: e0.bloc || null, semaineBloc: e0.semaineBloc || null, calibration: !!e0.calibration,
+          reprise: e0.reprise ? { etiquette: e0.reprise.etiquette, pct: e0.reprise.pct || null, maxSeries: e0.reprise.maxSeries || null } : null,
+          exos: [], cardio: e0.cardio || null, note: e0.note || ''
+        };
+        (e0.slots || []).forEach(function (s) {
+          s.exs.forEach(function (e) { rec.exos.push({ base: e.base, slot: s.idx, prevues: s.nbSeries, series: L.clone(e.series) }); });
+        });
+        const nbSeries = rec.exos.reduce(function (t, e) { return t + e.series.length; }, 0);
+        if (rec.type !== 'CARDIO' && nbSeries === 0 && !rec.cardio) {
+          C.toast('Aucune série enregistrée : séance abandonnée.', now);
+          etat.kv.enCours = null; etat.vue = 'aujourdhui';
+          await ecrire('enCours');
+          return;
+        }
+        etat.seances.push(rec);
+        etat.seances = L.trier(etat.seances);
+        await store.sauverSeance(rec);
+        if (rec.type !== 'CARDIO') {
+          if (!etat.kv.blocDebut) { etat.kv.blocDebut = rec.debut; await ecrire('blocDebut'); }
+          if (e0.reprise) {
+            etat.kv.reprise = (e0.reprise.restantes && e0.reprise.restantes.length) ? { etapes: e0.reprise.restantes, raison: e0.reprise.raison } : null;
+            etat.kv.malade = false;
+            await ecrire('reprise'); await ecrire('malade');
+          }
+        }
+        etat.kv.enCours = null;
+        await ecrire('enCours');
+        etat.vue = 'aujourdhui'; etat.params = {};
+        C.preparer(now);
+        C.toast(rec.type === 'CARDIO' ? 'Cardio enregistré.' : 'Séance enregistrée. Bravo !', now);
+      },
+
+      abandonner: async function (now) {
+        etat.kv.enCours = null;
+        etat.vue = 'aujourdhui'; etat.feuille = null;
+        await ecrire('enCours');
+        C.toast('Séance abandonnée.', now);
+      },
+
+      // ---------- Réglages et préférences ----------
+      basculerReglage: async function (k) { etat.kv.reglages[k] = !etat.kv.reglages[k]; await ecrire('reglages'); },
+
+      altDefaut: async function (base) {
+        const a = etat.kv.prefs.altDefaut;
+        if (a[base]) delete a[base]; else a[base] = true;
+        await ecrire('prefs');
+      },
+
+      definirPalier: async function (exId, v) {
+        const x = parseFloat(String(v).replace(',', '.'));
+        if (!isFinite(x) || x <= 0) return;
+        if (x === L.ex(exId).palier) delete etat.kv.prefs.paliers[exId]; else etat.kv.prefs.paliers[exId] = x;
+        await ecrire('prefs');
+      },
+
+      malade: async function (now) {
+        etat.kv.malade = !etat.kv.malade;
+        await ecrire('malade');
+        C.toast(etat.kv.malade ? 'Ta prochaine séance démarrera en reprise prudente.' : 'Reprise prudente annulée.', now);
+      },
+
+      nouveauBloc: async function (now) {
+        etat.kv.blocNum = (etat.kv.blocNum || P.bloc) + 1;
+        etat.kv.blocDebut = null;
+        await ecrire('blocNum'); await ecrire('blocDebut');
+        C.toast('Nouveau bloc : il démarrera à ta prochaine séance.', now);
+      },
+
+      bilanFait: async function (now) {
+        etat.kv.dernierBilan = now;
+        await ecrire('dernierBilan');
+        C.toast('Bilan noté. Pense à sauvegarder tes données.', now);
+      },
+
+      masquerInstall: async function () { etat.kv.installMasque = true; await ecrire('installMasque'); },
+
+      sauvegardeFaite: async function (now) { etat.kv.derniereSauvegarde = now; await ecrire('derniereSauvegarde'); },
+
+      supprimerSeance: async function (id, now) {
+        etat.seances = etat.seances.filter(function (s) { return s.id !== id; });
+        await store.supprimerSeance(id);
+        etat.vue = 'historique'; etat.params = {};
+        C.toast('Séance supprimée.', now);
+      },
+
+      corrigerSerie: async function (id, exi, si, champ, texte) {
+        const s = etat.seances.find(function (x) { return x.id === id; });
+        const x = s && s.exos[exi] && s.exos[exi].series[si];
+        if (!x) return;
+        const v = parseFloat(String(texte).replace(',', '.'));
+        if (!isFinite(v) || v < 0) return;
+        if (champ === 'kg') x.kg = L.arrondi2(v);
+        else if (champ === 'reps') x.reps = Math.max(1, Math.round(v));
+        else if (champ === 'sec') x.sec = Math.max(1, Math.round(v));
+        else if (champ === 'rir') x.rir = Math.min(10, Math.round(v));
+        await store.sauverSeance(s);
+      },
+
+      toutEffacer: async function (now) {
+        await store.toutEffacer();
+        etat.seances = [];
+        etat.kv = kvDefaut();
+        etat.vue = 'aujourdhui'; etat.params = {};
+        C.preparer(now);
+        C.toast('Toutes les données ont été effacées.', now);
+      },
+
+      // ---------- Export / import ----------
+      exportJSON: function (now) {
+        return { nom: 'forge-sauvegarde-' + L.dateISOLocale(now) + '.json', contenu: L.versSauvegarde(etat.seances, etat.kv, etat.version, now), type: 'application/json' };
+      },
+      exportCSV: function (now) {
+        return { nom: 'forge-seances-' + L.dateISOLocale(now) + '.csv', contenu: L.versCSV(etat.seances), type: 'text/csv' };
+      },
+      importer: async function (texte, now) {
+        const r = L.lireSauvegarde(texte);
+        if (r.erreur) { C.toast(r.erreur, now); return r; }
+        const f = L.fusionner(etat.seances, etat.kv, r);
+        for (let i = 0; i < f.ajout.length; i++) await store.sauverSeance(f.ajout[i]);
+        etat.seances = f.seances;
+        const enCours = etat.kv.enCours;
+        etat.kv = Object.assign(kvDefaut(), f.kv);
+        etat.kv.enCours = enCours;
+        const cles = Object.keys(etat.kv).filter(function (k) { return k !== 'enCours'; });
+        for (let i = 0; i < cles.length; i++) await ecrire(cles[i]);
+        C.preparer(now);
+        C.toast(f.ajout.length ? (f.ajout.length + ' séance(s) restaurée(s).') : 'Aucune nouvelle séance dans ce fichier.', now);
+        return { ajout: f.ajout.length };
+      }
+    };
+    return C;
+  }
+
+  // Stockage en mémoire (tests et dernier recours)
+  function storeMemoire() {
+    const seances = {}, kv = {};
+    return {
+      type: 'memoire',
+      chargerTout: async function () { return { seances: Object.keys(seances).map(function (k) { return L.clone(seances[k]); }), kv: L.clone(kv) }; },
+      sauverSeance: async function (s) { seances[s.id] = L.clone(s); },
+      supprimerSeance: async function (id) { delete seances[id]; },
+      ecrireKV: async function (k, v) { kv[k] = v == null ? v : L.clone(v); },
+      toutEffacer: async function () { Object.keys(seances).forEach(function (k) { delete seances[k]; }); Object.keys(kv).forEach(function (k) { delete kv[k]; }); }
+    };
+  }
+
+  const API = { creer: creer, storeMemoire: storeMemoire, kvDefaut: kvDefaut };
+  if (typeof module !== 'undefined' && module.exports) module.exports = API;
+  else racine.ForgeControleur = API;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* Forge — écrans (fonctions pures : état -> HTML) */
+(function (racine) {
+  'use strict';
+  const L = (typeof module !== 'undefined' && module.exports) ? require('./logique.js') : racine.ForgeLogique;
+  const P = L.P;
+
+  // ---------- Outils de mise en forme ----------
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function nb(x, dec) {
+    if (x == null || !isFinite(x)) return '—';
+    const f = Math.pow(10, dec == null ? 2 : dec);
+    return String(Math.round(x * f) / f).replace('.', ',');
+  }
+  function mmss(sec) {
+    sec = Math.max(0, Math.ceil(sec));
+    const m = Math.floor(sec / 60), s = sec % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  const FMT = {
+    jour: new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }),
+    court: new Intl.DateTimeFormat('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' }),
+    mois: new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' }),
+    heure: new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit' }),
+    date: new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short' }),
+    jourCourt: new Intl.DateTimeFormat('fr-FR', { weekday: 'short', day: 'numeric' }),
+    milliers: new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 })
+  };
+  function milliers(x) { return (x == null || !isFinite(x)) ? '—' : FMT.milliers.format(Math.round(x)); }
+  function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+  function pluriel(n, mot) { return n + ' ' + mot + (n > 1 ? 's' : ''); }
+  function fourchette(a, b) { return a === b ? String(a) : a + '–' + b; }
+  function libelleType(t) { return t === 'BONUS' ? 'Séance bonus' : (t === 'CARDIO' ? 'Cardio' : 'Séance ' + t); }
+  function libelleMode(m) { return { normal: 'Normale', express: 'Express', allegee: 'Allégée', cardio: '' }[m] || ''; }
+  function titreSeance(s) { return libelleType(s.type) + (s.mode && s.mode !== 'normal' && s.mode !== 'cardio' ? ' · ' + libelleMode(s.mode) : ''); }
+  function nomEx(id) { return L.ex(id) ? L.ex(id).nom : id; }
+  function valeurSet(x) {
+    const u = L.unite(x.exId);
+    let t;
+    if (u === 'sec') t = x.sec + ' s';
+    else if (u === 'pdc') t = pluriel(x.reps, 'rep');
+    else if (u === 'aide') t = 'aide ' + nb(x.kg) + ' kg × ' + x.reps;
+    else t = nb(x.kg) + ' kg × ' + x.reps;
+    if (x.verite) t += ' (+' + x.verite.plus + ' à l\'échec)';
+    return t;
+  }
+  function nbSeriesSeance(s) { return (s.exos || []).reduce(function (t, e) { return t + e.series.length; }, 0); }
+  function minutesSeance(s) { return s.fin ? Math.max(1, Math.round((s.fin - s.debut) / 60000)) : null; }
+
+  // ---------- Icônes (dessinées à la main, style iOS) ----------
+  function svg(contenu, plein) {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"' +
+      (plein ? ' fill="currentColor"' : ' fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"') + '>' + contenu + '</svg>';
+  }
+  const ICO = {
+    aujourdhui: svg('<rect x="1.4" y="9" width="2.7" height="6" rx="1.2"/><rect x="4.9" y="5.6" width="3.7" height="12.8" rx="1.5"/><rect x="8.2" y="10.7" width="7.6" height="2.6" rx="1"/><rect x="15.4" y="5.6" width="3.7" height="12.8" rx="1.5"/><rect x="19.9" y="9" width="2.7" height="6" rx="1.2"/>', true),
+    programme: svg('<circle cx="4.6" cy="6" r="1.8"/><circle cx="4.6" cy="12" r="1.8"/><circle cx="4.6" cy="18" r="1.8"/><rect x="8.6" y="4.8" width="13" height="2.4" rx="1.2"/><rect x="8.6" y="10.8" width="13" height="2.4" rx="1.2"/><rect x="8.6" y="16.8" width="13" height="2.4" rx="1.2"/>', true),
+    historique: svg('<path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm-1.15 4.6v7.55h6.1v-2.3h-3.8V6.6Z"/>', true),
+    progres: svg('<rect x="3" y="12.5" width="4.5" height="8.5" rx="1.4"/><rect x="9.75" y="7.5" width="4.5" height="13.5" rx="1.4"/><rect x="16.5" y="3" width="4.5" height="18" rx="1.4"/>', true),
+    reglages: svg('<circle cx="12" cy="12" r="8.4" stroke-width="2.8" stroke-dasharray="3.3 3.3" stroke-linecap="butt"/><circle cx="12" cy="12" r="5.4" stroke-width="3.8"/>'),
+    retour: svg('<path d="M14.5 4.5 7 12l7.5 7.5"/>'),
+    chevron: svg('<path d="m9.5 5.5 6.5 6.5-6.5 6.5"/>'),
+    coche: svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),
+    info: svg('<circle cx="12" cy="12" r="9.25"/><path d="M12 11v5.25M12 7.6v.01"/>'),
+    alerte: svg('<path d="M10.27 4.03 2.6 17.5A2 2 0 0 0 4.33 20.5h15.34a2 2 0 0 0 1.73-3L13.73 4.03a2 2 0 0 0-3.46 0Z"/><path d="M12 9.5v4.25M12 17v.01"/>'),
+    echange: svg('<path d="M7.5 3.5 4 7l3.5 3.5M4 7h13.5M16.5 13.5 20 17l-3.5 3.5M20 17H6.5"/>'),
+    etoile: svg('<path d="M12 2.7l2.83 5.73 6.32.92-4.57 4.46 1.08 6.3L12 17.13l-5.66 2.98 1.08-6.3-4.57-4.46 6.32-.92Z"/>', true),
+    plus: svg('<path d="M12 5v14M5 12h14"/>'),
+    moins: svg('<path d="M5 12h14"/>'),
+    fermer: svg('<path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/>'),
+    horloge: svg('<circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/>'),
+    liste: svg('<path d="M9.5 6H20M9.5 12H20M9.5 18H20M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>'),
+    trophee: svg('<path d="M7.5 4h9v5a4.5 4.5 0 0 1-9 0V4Z"/><path d="M7.5 6h-3v1.5a3 3 0 0 0 3.2 3M16.5 6h3v1.5a3 3 0 0 1-3.2 3M12 13.5V17M8.5 20.5h7M10 17h4"/>'),
+    lien: svg('<path d="M10 13.5a4 4 0 0 0 5.66.34l2.83-2.83a4 4 0 1 0-5.66-5.66l-1.06 1.06"/><path d="M14 10.5a4 4 0 0 0-5.66-.34l-2.83 2.83a4 4 0 1 0 5.66 5.66l1.06-1.06"/>'),
+    coeur: svg('<path d="M12 20.3S3.4 15.4 3.4 9.2A4.6 4.6 0 0 1 12 6.9a4.6 4.6 0 0 1 8.6 2.3c0 6.2-8.6 11.1-8.6 11.1Z"/>', true)
+  };
+
+  // ---------- Briques d'interface ----------
+  function etoile() { return '<span class="etoile" role="img" aria-label="Exercice repère" title="Exercice repère">' + ICO.etoile + '</span>'; }
+  function nomAvecEtoile(nom, repere) {
+    nom = esc(nom);
+    if (!repere) return nom;
+    const i = nom.lastIndexOf(' ');
+    return nom.slice(0, i + 1) + '<span class="insecable">' + nom.slice(i + 1) + '&nbsp;' + etoile() + '</span>';
+  }
+  function avis(type, html, action) {
+    return '<div class="avis ' + type + '">' + (type === 'alerte' ? ICO.alerte : ICO.info) + '<div class="avis-txt"><p>' + html + '</p>' + (action || '') + '</div></div>';
+  }
+  const RETOURS = { historique: 'Historique', progres: 'Progrès', aujourdhui: 'Aujourd\'hui' };
+  function entete(o) {
+    return '<header class="tete">' +
+      (o.retour ? '<button class="retour" data-a="aller" data-v="' + o.retour + '">' + ICO.retour + '<span>' + RETOURS[o.retour] + '</span></button>' : '') +
+      '<div class="tete-ligne"><div class="tete-texte">' + (o.sur ? '<p class="sur">' + o.sur + '</p>' : '') + '<h1>' + o.titre + '</h1></div>' + (o.droite || '') + '</div>' +
+      (o.sous ? '<p class="sous">' + o.sous + '</p>' : '') + '</header>';
+  }
+  function titreSection(titre, droite) {
+    return '<div class="titre-section"><h2>' + titre + '</h2>' + (droite ? '<span>' + droite + '</span>' : '') + '</div>';
+  }
+  function donnees(items, cls) {
+    return '<div class="donnees' + (cls ? ' ' + cls : '') + '">' + items.map(function (i) { return '<div><span>' + i[0] + '</span><strong>' + i[1] + '</strong></div>'; }).join('') + '</div>';
+  }
+  function chiffre(label, valeur, unite) {
+    return '<div><span>' + label + '</span><strong>' + valeur + (unite ? '<small> ' + unite + '</small>' : '') + '</strong></div>';
+  }
+  function interrupteur(on, action, attrs, label) {
+    return '<button class="interrupteur' + (on ? ' on' : '') + '" data-a="' + action + '" ' + (attrs || '') + ' role="switch" aria-checked="' + (on ? 'true' : 'false') + '" aria-label="' + esc(label || '') + '"><i></i></button>';
+  }
+  function badgeType(t) {
+    return '<span class="badge-type' + (t === 'CARDIO' ? ' cardio' : '') + '" aria-hidden="true">' + (t === 'CARDIO' ? ICO.coeur : (t === 'BONUS' ? '+' : esc(t))) + '</span>';
+  }
+  // dansMois : la ligne est sous un intertitre de mois (Historique), la date peut donc omettre le mois
+  function ligneHist(s, dansMois) {
+    const minutes = minutesSeance(s);
+    const detail = s.type === 'CARDIO' ? (s.cardio ? (s.cardio.type === 'fractionne' ? 'Fractionné' : 'Modéré') + ' · ' + s.cardio.minutes + ' min' : '') :
+      pluriel(nbSeriesSeance(s), 'série') + (s.cardio ? ' + cardio' : '') + (minutes ? ' · ' + minutes + ' min' : '');
+    const date = dansMois ? cap(FMT.jourCourt.format(s.debut)) : FMT.date.format(s.debut);
+    return '<button class="ligne-hist" data-a="aller" data-v="detail" data-id="' + esc(s.id) + '">' + badgeType(s.type) +
+      '<span class="ligne-txt"><strong>' + titreSeance(s) + '</strong><span>' + esc(detail) + '</span></span>' +
+      '<span class="ligne-droite">' + esc(date) + '</span>' + ICO.chevron + '</button>';
+  }
+  function metaSeance(series, minutes) {
+    return '<p class="meta-ico"><span>' + ICO.horloge + '≈ ' + Math.round(minutes) + ' min</span><span>' + ICO.liste + pluriel(series, 'série') + '</span></p>';
+  }
+
+  // ---------- Écran : Aujourd'hui ----------
+  function vueAujourdhui(etat, now) {
+    const c = etat.calc, kv = etat.kv, ec = kv.enCours;
+    let h = entete({ sur: esc(cap(FMT.jour.format(now))), titre: 'Aujourd\'hui',
+      droite: '<button class="bouton-rond" data-a="aller" data-v="reglages" aria-label="Réglages">' + ICO.reglages + '</button>' });
+    if (etat.maj) h += avis('info', 'Une nouvelle version de Forge est prête.', '<button class="btn-lien" data-a="recharger">Recharger</button>');
+    if (!etat.autonome && !kv.installMasque) {
+      h += avis('alerte', '<strong>Installe Forge sur ton écran d\'accueil</strong> pour que tes données soient bien conservées : bouton Partager, puis « Sur l\'écran d\'accueil ».',
+        '<button class="btn-lien" data-a="masquer-install">Plus tard</button>');
+    }
+    if (etat.stockage === 'memoire') h += avis('alerte', 'Le stockage est indisponible : tes séances ne seront pas conservées. Vérifie que la navigation privée est désactivée.');
+
+    if (ec) {
+      const enFin = ec.etape === 'fin' || ec.etape === 'cardio';
+      h += '<section class="carte hero"><p class="en-direct"><i></i>' + (enFin ? 'Séance à enregistrer' : 'Séance en cours') + '</p><h2>' + libelleType(ec.type) + '</h2>' +
+        '<p class="sous">Commencée à ' + FMT.heure.format(ec.debut) + '</p>' +
+        '<button class="btn-principal" data-a="aller" data-v="' + (ec.etape === 'fin' ? 'fin' : (ec.etape === 'cardio' ? 'cardio' : 'seance')) + '">Reprendre</button></section>';
+    } else {
+      if (c.reprise) h += avis('info', '<strong>' + esc(c.reprise.etiquette) + '.</strong> Appliqué automatiquement à ta prochaine séance.');
+      else if (c.bloc.calibration) h += avis('info', '<strong>Calibration (semaine ' + c.bloc.semaine + '/' + P.semainesCalibration + ')</strong> : vise RIR 2-3 partout et trouve tes charges. La progression automatique démarre ensuite.');
+      if (kv.malade && !c.reprise) h += avis('info', 'Reprise prudente prévue à ta prochaine séance.');
+      if (c.troisJours) h += avis('alerte', 'Tu t\'es entraîné les 2 derniers jours : un 3e jour d\'affilée est à éviter. Si tu y vas quand même, choisis la version allégée.');
+
+      if (c.bonus) {
+        const d = c.durees.BONUS.normal;
+        h += '<section class="carte hero"><p class="sur">5e séance de la semaine</p><h2>Séance bonus</h2><p class="titre-seance">' + esc(P.seances.BONUS.titre) + '</p>' +
+          metaSeance(d.series, d.minutes) +
+          '<button class="btn-principal" data-a="demarrer" data-t="BONUS" data-m="normal">Commencer le bonus</button>' +
+          '<button class="btn-lien centre" data-a="demarrer" data-t="' + c.prochain + '" data-m="normal">Faire plutôt la séance ' + c.prochain + '</button></section>';
+      } else {
+        const t = c.prochain, d = c.durees[t];
+        h += '<section class="carte hero"><p class="sur">Prochaine séance du cycle</p><h2>Séance ' + t + '</h2>' +
+          '<p class="titre-seance">' + esc(P.seances[t].titre) + '</p>' +
+          metaSeance(d.normal.series, d.normal.minutes) +
+          (P.seances[t].cardioApres ? '<p class="note">Puis 20 min de cardio conseillées.</p>' : '') +
+          '<button class="btn-principal" data-a="demarrer" data-t="' + t + '" data-m="normal">Commencer</button>' +
+          '<div class="duo"><button class="btn-secondaire" data-a="demarrer" data-t="' + t + '" data-m="express"><span>Express</span><small>≈ ' + Math.round(d.express.minutes) + ' min</small></button>' +
+          '<button class="btn-secondaire" data-a="demarrer" data-t="' + t + '" data-m="allegee"><span>Allégée</span><small>≈ ' + Math.round(d.allegee.minutes) + ' min</small></button></div>' +
+          '<button class="btn-lien ligne-lien" data-a="feuille" data-f="choix"><span>Autre séance ou cardio seul</span>' + ICO.chevron + '</button></section>';
+      }
+    }
+
+    // Semaine
+    const s = c.semaine;
+    const lettres = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
+    h += titreSection('Cette semaine', 'Bloc ' + c.bloc.num + ' · semaine ' + Math.min(c.bloc.semaine, P.semaines) + '/' + P.semaines);
+    h += '<section class="carte"><div class="semaine">' + s.jours.map(function (j, i) {
+      const cls = j.entrainement ? 'fait' : (j.cardio ? 'cardio' : '');
+      return '<div class="jour' + (j.aujourdhui ? ' auj' : '') + '"><span>' + lettres[i] + '</span><i' + (cls ? ' class="' + cls + '"' : '') + '>' + (j.entrainement ? ICO.coche : '') + '</i></div>';
+    }).join('') + '</div>' +
+      '<p class="sous">' + (s.nbEntrainements ? pluriel(s.nbEntrainements, 'séance') + ' cette semaine' : 'Aucune séance cette semaine pour l\'instant') + ' · minimum visé : 2</p>' +
+      '<p class="legende"><span><i class="fait"></i>Séance</span><span><i class="cardio"></i>Cardio seul</span></p></section>';
+
+    if (c.bloc.termine) {
+      h += '<section class="carte"><h3>Bloc ' + c.bloc.num + ' terminé</h3><p>Tes 8 semaines sont faites : c\'est le moment du bilan complet (volume, exercices, calories, priorités). Garde les mêmes exercices en attendant le bloc suivant.</p>' +
+        '<button class="btn-secondaire" data-a="nouveau-bloc">Commencer un nouveau bloc</button></section>';
+    }
+    if (c.bilanDu) {
+      h += '<button class="carte ligne-nav" data-a="aller" data-v="bilan"><span class="pastille-ico">' + ICO.progres + '</span><span class="ligne-txt"><strong>Ton bilan des 2 semaines est prêt</strong><span>Régularité, volume, progrès de tes 5 exercices repères.</span></span>' + ICO.chevron + '</button>';
+    }
+    if (c.derniere) {
+      h += titreSection('Dernière séance') + '<section class="carte groupe">' + ligneHist(c.derniere) + '</section>';
+    } else if (!ec) {
+      h += '<section class="carte"><h3>Bienvenue</h3><p>Ta première séance est la séance A. Pendant 2 semaines, tu calibres tes charges : vise RIR 2-3, la technique d\'abord. Chaque série est pré-remplie : un tap pour valider.</p></section>';
+    }
+    return h;
+  }
+
+  // ---------- Écran : séance en cours ----------
+  function stepper(champ, valeur, unite, label, vide) {
+    return '<div class="stepper ' + champ + '">' +
+      '<button class="pas" data-a="pas" data-champ="' + champ + '" data-d="-1" aria-label="' + esc(label) + ' moins">' + ICO.moins + '</button>' +
+      '<label class="valeur"><input data-saisie="' + champ + '" inputmode="decimal" enterkeyhint="done" autocomplete="off" value="' + (valeur == null ? '' : esc(nb(valeur))) + '"' +
+      (vide ? ' placeholder="' + esc(vide) + '"' : '') + ' aria-label="' + esc(label) + '"><span>' + esc(unite) + '</span></label>' +
+      '<button class="pas" data-a="pas" data-champ="' + champ + '" data-d="1" aria-label="' + esc(label) + ' plus">' + ICO.plus + '</button></div>';
+  }
+  function stepperSimple(champ, valeur, unite, label) {
+    return '<div class="stepper"><button class="pas" data-a="pas" data-champ="' + champ + '" data-d="-1" aria-label="' + esc(label) + ' moins">' + ICO.moins + '</button>' +
+      '<span class="valeur"><strong>' + valeur + '</strong><span>' + esc(unite) + '</span></span>' +
+      '<button class="pas" data-a="pas" data-champ="' + champ + '" data-d="1" aria-label="' + esc(label) + ' plus">' + ICO.plus + '</button></div>';
+  }
+  function puces(champ, choisie) {
+    return '<div class="puces" role="group">' + [0, 1, 2, 3, 4].map(function (v) {
+      return '<button data-a="choisir" data-champ="' + champ + '" data-v="' + v + '" class="' + (v === choisie ? 'choisie' : '') + '" aria-pressed="' + (v === choisie) + '">' + (v === 4 ? '4+' : v) + '</button>';
+    }).join('') + '</div>';
+  }
+
+  function saisieSerie(cible, exId, rir, dernier, titre, num) {
+    const u = L.unite(exId);
+    let h = '<div class="serie-tete"><span class="num-serie actif">' + num + '</span><strong>' + titre + '</strong>' + (dernier ? '<span class="etiquette">Dernière série</span>' : '') + '</div>';
+    if (u === 'kg' || u === 'aide') h += stepper('kg', cible.kg, u === 'aide' ? 'kg d\'aide' : 'kg', u === 'aide' ? 'Aide' : 'Charge', 'à trouver');
+    else if (u === 'pdc') h += '<p class="petit centre">Poids du corps</p>';
+    h += stepper('val', cible.val, u === 'sec' ? 's' : 'reps', u === 'sec' ? 'Durée' : 'Répétitions');
+    if (dernier && cible.verite) {
+      const v = cible.verite;
+      h += '<div class="verite"><div class="ligne-titre"><strong>Test de vérité</strong>' + interrupteur(v.actif, 'choisir', 'data-champ="verite"', 'Test de vérité') + '</div>';
+      if (v.actif) {
+        h += '<p class="petit">1. Fais tes reps jusqu\'à ta cible, puis annonce ton RIR :</p>' + puces('annonce', v.annonce) +
+          '<p class="petit">2. Continue jusqu\'à ne plus pouvoir faire une rep propre. Reps en plus :</p>' + stepperSimple('plus', v.plus, 'reps', 'Reps en plus') +
+          '<p class="petit discret">Les reps de la série restent celles faites avant l\'annonce.</p>';
+      } else {
+        h += '<p class="rir-titre">RIR de cette dernière série <small>(cible ' + rir[0] + '-' + rir[1] + ')</small></p>' + puces('rir', cible.rir);
+      }
+      h += '</div>';
+    } else if (dernier) {
+      h += '<p class="rir-titre">RIR de cette dernière série <small>(cible ' + rir[0] + '-' + rir[1] + ')</small></p>' + puces('rir', cible.rir);
+    }
+    return h;
+  }
+
+  function blocExercice(etat, ec, p, slotIdx, s, j, now) {
+    const e = s.exs[j];
+    const x = L.ex(e.actuel), b = L.ex(e.base);
+    const pr = L.prescription(e.base, e.actuel);
+    const rir = L.rirCible(e.base, e.actuel, ec.calibration);
+    const u = pr.unite;
+    const estCourant = p && p.slot === slotIdx && p.ex === j;
+    const br = estCourant && !ec.edition ? ec.brouillon : null;
+    const ctx = { seances: etat.seances, enCours: ec, prefs: etat.kv.prefs, calibration: ec.calibration, reprise: ec.reprise };
+    let h = '<div class="exo' + (estCourant ? ' courant' : '') + '">';
+    h += '<h2>' + nomAvecEtoile(x.nom, e.actuel === e.base && b.repere) + '</h2>';
+    h += donnees([['Séries', s.nbSeries], [u === 'sec' ? 'Durée' : 'Reps', fourchette(pr.reps[0], pr.reps[1]) + (u === 'sec' ? ' s' : '')], ['RIR', fourchette(rir[0], rir[1])], ['Repos', mmss(s.repos)]]);
+    const infos = [];
+    if (br && br.palier) infos.push(['ok', ICO.coche, 'Palier atteint : +' + nb(br.palier) + ' kg']);
+    if (x.pasEchec || b.pasEchec) infos.push(['alerte', ICO.alerte, 'Jamais jusqu\'à l\'échec']);
+    if (ec.verite && ec.verite.slot === slotIdx && ec.verite.ex === j && !ec.veriteFaite) infos.push(['info', ICO.info, 'Test de vérité à la dernière série']);
+    if (infos.length) h += '<ul class="infos">' + infos.map(function (i) { return '<li class="' + i[0] + '">' + i[1] + '<span>' + i[2] + '</span></li>'; }).join('') + '</ul>';
+    const coach = L.noteCoach(etat.seances, e.actuel);
+    if (coach && e.series.length === 0) h += '<p class="note-coach">' + ICO.progres + '<span>' + esc(coach.texte) + '</span></p>';
+    if (e.series.length === 0) {
+      const premier = ec.slots.indexOf(s) === 0;
+      if (premier && x.gros) h += '<p class="petit">Échauffement : 2 séries légères de plus en plus lourdes (+ 5 min de vélo si tu arrives à froid).</p>';
+      else if (x.gros) h += '<p class="petit">Échauffement : 1 série légère avant de commencer.</p>';
+      if (br && br.source === 'trouver') h += '<p class="petit">Charge à trouver : 1re série légère (environ 15 reps faciles), puis monte d\'un cran à chaque série jusqu\'à tomber dans la fourchette au bon RIR.</p>';
+    }
+    h += '<p class="consigne">' + esc(x.consigne || '') + '</p>';
+    if (b.alt) {
+      h += '<button class="btn-mini" data-a="alt" data-slot="' + slotIdx + '" data-ex="' + j + '">' + ICO.echange + '<span>' + (e.actuel === e.base ? 'Machine prise ? ' + esc(nomEx(b.alt)) : 'Revenir à : ' + esc(b.nom)) + '</span></button>';
+    }
+    // Séries
+    h += '<ol class="series">';
+    for (let k = 0; k < s.nbSeries; k++) {
+      const fait = e.series[k];
+      const ed = ec.edition;
+      if (fait && ed && ed.slot === slotIdx && ed.ex === j && ed.serie === k) {
+        h += '<li class="serie edition">' + saisieSerie(ed, fait.exId, rir, false, 'Série ' + (k + 1) + ' : correction', k + 1) +
+          '<div class="duo"><button class="btn-secondaire" data-a="annuler-edition">Annuler</button><button class="btn-secondaire" data-a="enregistrer-edition">Enregistrer</button></div>' +
+          '<button class="btn-lien danger centre" data-a="supprimer-serie">Supprimer cette série</button></li>';
+      } else if (fait) {
+        h += '<li class="serie faite"><button class="ligne-serie" data-a="editer" data-slot="' + slotIdx + '" data-ex="' + j + '" data-serie="' + k + '" aria-label="Corriger la série ' + (k + 1) + '">' +
+          '<span class="num-serie">' + (k + 1) + '</span><span class="serie-val">' + esc(valeurSet(fait)) + '</span>' +
+          (fait.rir != null && !fait.verite ? '<span class="serie-rir">RIR ' + fait.rir + '</span>' : '') + '<span class="coche">' + ICO.coche + '</span></button></li>';
+      } else if (estCourant && k === p.tour && br) {
+        h += '<li class="serie courante">' + saisieSerie(br, e.actuel, rir, k === s.nbSeries - 1, 'Série ' + (k + 1), k + 1) + '</li>';
+      } else {
+        const sug = L.suggestion(e.actuel, e.base, k, ctx);
+        const apercu = (u === 'kg' || u === 'aide') ? (sug.kg == null ? '? kg' : nb(sug.kg) + ' kg') + ' × ' + sug.val : (u === 'sec' ? sug.val + ' s' : pluriel(sug.val, 'rep'));
+        h += '<li class="serie a-venir"><span class="num-serie">' + (k + 1) + '</span><span class="serie-val">' + esc(apercu) + '</span></li>';
+      }
+    }
+    h += '</ol></div>';
+    return h;
+  }
+
+  function progression(ec, courant) {
+    return '<div class="progression" aria-hidden="true">' + ec.slots.map(function (s, i) {
+      const cls = s.saute ? 'saute' : (i === courant ? 'courant' : (L.etatSlot(s).fini ? 'fait' : ''));
+      return '<i' + (cls ? ' class="' + cls + '"' : '') + '></i>';
+    }).join('') + '</div>';
+  }
+
+  function vueSeance(etat, now) {
+    const ec = etat.kv.enCours;
+    if (!ec) return vueAujourdhui(etat, now);
+    const p = L.positionCourante(ec);
+    const titre = libelleType(ec.type) + (ec.mode && ec.mode !== 'normal' ? ' · ' + libelleMode(ec.mode) : '');
+    // Exercice affiché : celui en cours d'édition, sinon la position courante
+    const slotIdx = ec.edition ? ec.edition.slot : (p ? p.slot : -1);
+    let h = '<header class="seance-tete"><button class="btn-barre" data-a="feuille" data-f="plan">' + ICO.liste + '<span>Plan</span></button>' +
+      '<div class="seance-titre"><strong>' + titre + '</strong><span data-chrono>' + mmss((now - ec.debut) / 1000) + '</span></div>' +
+      '<button class="btn-barre fort" data-a="terminer">Terminer</button></header>';
+    h += progression(ec, slotIdx);
+    if (ec.reprise) h += avis('info', esc(ec.reprise.etiquette) + '.');
+    else if (ec.calibration) h += avis('info', 'Calibration : vise RIR 2-3 partout, la technique d\'abord.');
+    if (slotIdx < 0) {
+      h += '<section class="carte centre termine"><span class="grand-ok">' + ICO.coche + '</span><h2>Toutes les séries sont faites</h2><p>Bravo. Termine la séance pour l\'enregistrer.</p>' +
+        '<button class="btn-principal" data-a="terminer">Terminer la séance</button></section>';
+      return h;
+    }
+    const s = ec.slots[slotIdx];
+    const st = L.etatSlot(s);
+    h += '<section class="exo-zone"><p class="exo-num">Exercice ' + (slotIdx + 1) + ' sur ' + ec.slots.length +
+      (s.exs.length > 1 ? ' · Superset · tour ' + Math.min(st.tour + 1, s.nbSeries) + '/' + s.nbSeries : '') + '</p>';
+    s.exs.forEach(function (e, j) { h += blocExercice(etat, ec, p, slotIdx, s, j, now); });
+    if (!ec.edition) h += '<button class="btn-lien discret centre" data-a="sauter">Sauter cet exercice</button>';
+    h += '</section>';
+    // Exercice suivant
+    let suivant = null;
+    for (let k = 1; k < ec.slots.length; k++) {
+      const i = (slotIdx + k) % ec.slots.length;
+      if (!L.etatSlot(ec.slots[i]).fini) { suivant = ec.slots[i]; break; }
+    }
+    if (suivant) h += '<p class="suivant">Ensuite : <strong>' + esc(suivant.exs.map(function (e) { return nomEx(e.actuel); }).join(' + ')) + '</strong></p>';
+    // Barre d'action
+    h += '<div class="barre-action">';
+    if (ec.reposFin && !ec.edition) {
+      const reste = (ec.reposFin - now) / 1000;
+      const pct = Math.max(0, Math.min(100, 100 * (1 - reste / Math.max(1, ec.reposDuree))));
+      h += '<div class="repos' + (reste <= 0 ? ' fini' : '') + '"><div class="repos-ligne"><span class="repos-label">' + ICO.horloge + 'Repos</span><strong data-repos>' + (reste > 0 ? mmss(reste) : 'C\'est reparti') + '</strong></div>' +
+        '<div class="repos-barre"><i data-repos-progres style="width:' + Math.round(pct) + '%"></i></div>' +
+        '<div class="repos-btns"><button data-a="repos" data-d="-15">−15 s</button><button data-a="repos" data-d="30">+30 s</button><button data-a="repos-passer">Passer</button></div></div>';
+    } else if (ec.enchaine && p && !ec.edition) {
+      h += '<div class="enchaine">' + ICO.lien + '<span>Superset : enchaîne directement avec ' + esc(nomEx(ec.slots[p.slot].exs[p.ex].actuel)) + '</span></div>';
+    }
+    h += '<button class="btn-principal" data-a="valider">' + (ec.edition ? 'Enregistrer la correction' : 'Valider la série') + '</button></div>';
+    return h;
+  }
+
+  // ---------- Écran : fin de séance ----------
+  function choixCardio(c, label, choisi) {
+    return '<button class="ligne-choix radio' + (choisi ? ' choisie' : '') + '" data-a="cardio" data-c="' + c + '" aria-pressed="' + (choisi ? 'true' : 'false') + '">' +
+      '<span class="ligne-txt"><strong>' + label + '</strong></span><span class="radio-coche">' + (choisi ? ICO.coche : '') + '</span></button>';
+  }
+  function vueFin(etat, now) {
+    const ec = etat.kv.enCours;
+    if (!ec) return vueAujourdhui(etat, now);
+    const st = L.statsSeance(ec, etat.seances);
+    const minutes = Math.max(1, Math.round(((ec.fin || now) - ec.debut) / 60000));
+    let h = entete({ titre: 'Séance terminée', sous: libelleType(ec.type) + (ec.mode && ec.mode !== 'normal' ? ' · ' + libelleMode(ec.mode) : '') });
+    h += '<section class="carte"><div class="chiffres">' + chiffre('Durée', minutes, 'min') + chiffre('Séries', st.faites + '/' + st.prevues) + chiffre('Soulevé', milliers(st.tonnage), 'kg') + '</div></section>';
+    if (st.records.length) {
+      h += titreSection('Records') + '<section class="carte groupe">' + st.records.map(function (r) {
+        return '<div class="ligne"><span class="pastille-ico or">' + ICO.trophee + '</span><span class="ligne-txt"><strong>' + esc(nomEx(r.exId)) + '</strong><span>' +
+          nb(r.kg) + ' kg × ' + r.reps + ' · 1RM estimé ' + nb(r.e1rm, 1) + ' kg</span></span></div>';
+      }).join('') + '</section>';
+    }
+    const def = P.seances[ec.type];
+    const conseil = ec.type === 'BONUS' ? '15 min de cardio modéré sont prévues dans le bonus.' :
+      (def && def.cardioApres ? 'Conseillé après A et B : 20 min modérées (vélo, elliptique ou marche inclinée).' : 'Pas de cardio conseillé après la séance C : tu peux en faire un autre jour.');
+    const ch = ec.cardioChoix;
+    h += titreSection('Cardio') + '<section class="carte groupe">' +
+      choixCardio('modere', (ec.type === 'BONUS' ? '15' : '20') + ' min modéré', ch === 'modere') +
+      choixCardio('fractionne', 'Fractionné guidé', ch === 'fractionne' && !!ec.cardio) +
+      choixCardio('aucun', 'Pas aujourd\'hui', ch === 'aucun') + '</section><p class="pied">' + conseil + '</p>';
+    if (ec.cardio && ec.cardio.type === 'fractionne') h += '<p class="ok">' + ICO.coche + '<span>Fractionné fait : ' + ec.cardio.minutes + ' min.</span></p>';
+    h += titreSection('Note', 'facultatif') + '<section class="carte champ"><textarea data-note rows="3" placeholder="Sensations, machine prise, gêne…">' + esc(ec.note || '') + '</textarea></section>';
+    h += '<button class="btn-principal" data-a="enregistrer">Enregistrer la séance</button>';
+    h += '<button class="btn-lien centre" data-a="retour-seance">Revenir à la séance</button>';
+    return h;
+  }
+
+  // ---------- Écran : fractionné guidé ----------
+  function ecouleMinuteur(m, now) {
+    if (!m || !m.debut) return 0;
+    const pause = m.pauseCumul + (m.pauseDepuis ? now - m.pauseDepuis : 0);
+    return Math.max(0, (now - m.debut - pause) / 1000);
+  }
+  function phaseDe(sec) {
+    let t = 0;
+    const ph = P.fractionne;
+    for (let i = 0; i < ph.length; i++) {
+      if (sec < t + ph[i].d) return { index: i, phase: ph[i], reste: t + ph[i].d - sec };
+      t += ph[i].d;
+    }
+    return { index: ph.length, phase: null, reste: 0 };
+  }
+  const TOTAL_FRACTIONNE = P.fractionne.reduce(function (a, b) { return a + b.d; }, 0);
+
+  function vueCardio(etat, now) {
+    const ec = etat.kv.enCours;
+    if (!ec || !ec.minuteur) return ec ? vueFin(etat, now) : vueAujourdhui(etat, now);
+    const m = ec.minuteur;
+    const sec = ecouleMinuteur(m, now);
+    const ph = phaseDe(sec);
+    let h = '<header class="seance-tete"><span></span><div class="seance-titre"><strong>Fractionné guidé</strong><span>' + mmss(TOTAL_FRACTIONNE) + '</span></div>' +
+      '<button class="btn-barre fort" data-a="cardio-arreter">Arrêter</button></header>';
+    h += '<section class="carte centre cardio' + (ph.phase && ph.phase.intense ? ' intense' : '') + '"><p class="phase-nom" data-phase-nom>' + (ph.phase ? esc(ph.phase.nom) : 'Terminé') + '</p>' +
+      '<p class="minuteur" data-phase-reste>' + mmss(ph.reste) + '</p><p class="sous"><span data-cardio-total>' + mmss(sec) + '</span> / ' + mmss(TOTAL_FRACTIONNE) + '</p>';
+    if (!m.debut) h += '<button class="btn-principal" data-a="cardio-demarrer">Démarrer</button>';
+    else if (m.pauseDepuis) h += '<button class="btn-principal" data-a="cardio-demarrer">Reprendre</button>';
+    else h += '<button class="btn-secondaire" data-a="cardio-pause">Pause</button>';
+    h += '</section>' + titreSection('Déroulé') + '<section class="carte groupe"><ol class="phases">' + P.fractionne.map(function (x, i) {
+      const cls = i < ph.index ? 'faite' : (i === ph.index ? 'actuelle' : '');
+      return '<li' + (cls ? ' class="' + cls + '"' : '') + '><span class="phase-ico">' + (i < ph.index ? ICO.coche : '') + '</span><span class="phase-txt">' + esc(x.nom) + '</span><span class="phase-duree">' + mmss(x.d) + '</span></li>';
+    }).join('') + '</ol></section><p class="pied">Vélo ou elliptique. Pas de course à pied. Un bip annonce chaque changement (écran allumé).</p>';
+    return h;
+  }
+
+  // ---------- Écran : programme et « Mon plan » ----------
+  function vueProgramme(etat, now) {
+    const onglet = etat.params.onglet || 'A';
+    const ongs = [['A', 'A'], ['B', 'B'], ['C', 'C'], ['BONUS', 'Bonus'], ['plan', 'Mon plan']];
+    let h = entete({ titre: 'Programme', sous: esc(P.nomBloc) + ' · ' + P.semaines + ' semaines' });
+    h += '<div class="segments" role="tablist">' + ongs.map(function (o) {
+      return '<button role="tab" aria-selected="' + (o[0] === onglet) + '" class="' + (o[0] === onglet ? 'actif' : '') + '" data-a="aller" data-v="programme" data-o="' + o[0] + '">' + o[1] + '</button>';
+    }).join('') + '</div>';
+    if (onglet === 'plan') return h + vueMonPlan();
+    const def = P.seances[onglet];
+    const d = etat.calc.durees[onglet];
+    h += '<section class="carte resume"><h2>' + libelleType(onglet) + '</h2><p class="titre-seance">' + esc(def.titre) + '</p>' +
+      donnees(onglet !== 'BONUS' ?
+        [['Normale', '≈ ' + Math.round(d.normal.minutes) + ' min'], ['Séries', d.normal.series], ['Express', '≈ ' + Math.round(d.express.minutes) + ' min'], ['Allégée', '≈ ' + Math.round(d.allegee.minutes) + ' min']] :
+        [['Durée', '≈ ' + Math.round(d.normal.minutes) + ' min'], ['Séries', d.normal.series]], 'deux') + '</section>';
+    const prefs = etat.kv.prefs;
+    def.slots.forEach(function (s, i) {
+      const superset = s.exs.length > 1;
+      h += '<p class="prog-num">' + (superset ? ICO.lien : '') + '<span>Exercice ' + (i + 1) + (superset ? ' · Superset, repos 1 min après les deux' : '') + '</span></p>';
+      h += '<section class="carte prog">';
+      s.exs.forEach(function (bId) {
+        const b = L.ex(bId);
+        const actuel = prefs.altDefaut[bId] && b.alt ? b.alt : bId;
+        const x = L.ex(actuel);
+        const pr = L.prescription(bId, actuel);
+        h += '<div class="prog-exo"><h3>' + nomAvecEtoile(x.nom, actuel === bId && b.repere) + '</h3>' +
+          donnees([['Séries', s.series], [pr.unite === 'sec' ? 'Durée' : 'Reps', fourchette(pr.reps[0], pr.reps[1]) + (pr.unite === 'sec' ? ' s' : '')], ['RIR', fourchette(pr.rir[0], pr.rir[1])], ['Repos', mmss(s.repos)]]) +
+          '<p class="consigne">' + esc(x.consigne || '') + '</p><div class="lignes">';
+        if (pr.unite === 'kg' || pr.unite === 'aide') {
+          const cur = L.palierDe(actuel, prefs);
+          const options = [1, 1.25, 2, 2.5, 4, 5, 10];
+          if (options.indexOf(cur) < 0) options.push(cur);
+          h += '<div class="ligne"><span>Charge de départ</span><strong>' + (x.depart != null ? nb(x.depart) + ' kg' + (pr.unite === 'aide' ? ' d\'aide' : '') : 'à trouver') + '</strong></div>' +
+            '<label class="ligne palier"><span>Palier de charge</span><select data-palier="' + actuel + '">' + options.sort(function (a, c) { return a - c; }).map(function (v) {
+              return '<option value="' + v + '"' + (v === cur ? ' selected' : '') + '>' + (pr.unite === 'aide' ? '−' : '+') + nb(v) + ' kg</option>';
+            }).join('') + '</select></label>';
+        } else {
+          h += '<div class="ligne"><span>' + (pr.unite === 'sec' ? 'Gainage, en secondes' : 'Poids du corps') + '</span></div>';
+        }
+        if (b.alt) {
+          h += '<div class="ligne"><span>Remplacer par défaut par : ' + esc(nomEx(b.alt)) + '</span>' + interrupteur(!!prefs.altDefaut[bId], 'alt-defaut', 'data-b="' + bId + '"', 'Utiliser l\'alternative par défaut') + '</div>';
+        }
+        h += '</div></div>';
+      });
+      h += '</section>';
+    });
+    return h;
+  }
+
+  function section(titre, corps) { return '<section class="carte plan"><h3>' + titre + '</h3>' + corps + '</section>'; }
+  function liste(items) { return '<ul class="liste">' + items.map(function (i) { return '<li>' + i + '</li>'; }).join('') + '</ul>'; }
+
+  function vueMonPlan() {
+    let h = '';
+    h += section('Le cycle', '<p>Tu enchaînes A → B → C, puis de nouveau A, quel que soit le jour. Chaque séance travaille tout le corps, avec un accent différent. Le dos, les bras et les abdos reviennent à chaque séance.</p>' +
+      liste(['2 séances : 2 séances du cycle (en express si besoin) ; la semaine suivante repart là où tu t\'es arrêté.', '3 séances : un cycle complet.', '4 séances : A, B, C, A. Deux jours d\'affilée, c\'est possible ; trois, mieux vaut éviter.', '5 séances ou plus : 4 séances du cycle au maximum, plus 1 séance bonus.', 'Semaine très chargée : 1 séance express suffit à garder tes acquis.']));
+    h += section('Les variantes', liste(['<strong>Express</strong> : exercices 1 à 4, 3 séries chacun, 1 min 30 de repos (1 min entre deux tours de superset).', '<strong>Allégée</strong> : environ un tiers de séries en moins. À choisir quand tu es fatigué et que plusieurs exercices baissent.', '<strong>Bonus</strong> : seulement à partir de la 5e séance de la semaine.']));
+    h += section('L\'effort (RIR)', '<p>Le RIR, c\'est le nombre de répétitions que tu pourrais encore faire à la fin d\'une série.</p>' +
+      liste(['Squat, soulevé de terre roumain, développés et rowings : RIR 2-3.', 'Machines, poulies et isolation : RIR 1-2.', 'Jamais jusqu\'à l\'échec au squat ni au soulevé de terre roumain.', 'Repos : 2 min sur les gros exercices (2 min 30 au squat), 1 min 30 sur l\'isolation, 1 min après un superset.', 'Exécution : descente contrôlée (environ 2 s), amplitude complète, pas d\'élan.']));
+    h += section('L\'échauffement', '<p>2 séries légères de plus en plus lourdes sur le 1er exercice, puis 1 série légère avant chaque gros exercice. Ajoute 5 min de vélo facile si tu arrives à froid. Pas d\'étirements avant la séance.</p>');
+    h += section('La progression', '<p>Double progression : d\'abord les répétitions, puis la charge. Quand toutes tes séries atteignent le haut de la fourchette avec l\'effort prévu, l\'appli te propose le palier suivant et tu repars du bas de la fourchette. Si tu repasses sous la fourchette après avoir monté la charge, garde-la et remonte les reps.</p>' +
+      liste(['Répétitions en hausse : même charge, vise 1 rep de plus au total.', 'Stable sur une séance : normal, on garde.', 'Baisse 2 séances de suite : garde la charge, regarde sommeil, stress et alimentation.', 'Stagnation 3 séances de suite : −10 % puis on remonte, ou une variante.', 'Baisse sur plusieurs exercices et fatigue : séance allégée.', 'Gêne inhabituelle dans une articulation : variante sans douleur ; si ça persiste, avis d\'un professionnel de santé.']) +
+      '<p class="petit">Les paliers de charge sont réglables exercice par exercice dans l\'onglet de chaque séance, selon le matériel de ta salle.</p>');
+    h += section('Le test de vérité', '<p>Une fois par séance, sur la dernière série d\'un exercice guidé (machine, poulie ou curl) : annonce ton RIR, puis continue jusqu\'à ne plus pouvoir faire une répétition propre. L\'appli note l\'écart et te montre ta précision dans le temps. En moyenne, on sous-estime d\'environ 1 répétition ce qu\'il reste.</p>');
+    h += section('Les 2 premières semaines', '<p>Calibration : RIR 2-3 partout, la technique d\'abord. Pour une charge « à trouver », fais une 1re série légère (environ 15 reps faciles), puis monte d\'un cran à chaque série jusqu\'à tomber dans la fourchette au bon RIR. La progression automatique démarre ensuite.</p>');
+    h += section('Reprise après une pause', liste(['Moins de 2 semaines : reprends le cycle là où tu l\'avais laissé, avec RIR 3 à la 1re séance (appliqué à partir de 7 jours sans séance).', '2 à 4 semaines : 1re séance à −10 %, 3 séries maximum par exercice.', 'Plus de 4 semaines ou maladie : 2 séances à −20 % avec 2 séries par exercice, puis une à −10 %, puis retour à la normale.']) +
+      '<p class="petit">L\'appli calcule la pause toute seule. Après une maladie, active la reprise prudente dans les réglages.</p>');
+    h += section('Le cardio', liste(['2 × 20 min modérées par semaine (vélo, elliptique ou marche inclinée), après A et B, ou un autre jour.', 'Option 1 fois par semaine (15 min) : 3 min faciles, 5 × (30 s rapide / 1 min 30 facile), 2 min de retour au calme.', 'Pas de course à pied. Garde tes 8 000 à 12 000 pas par jour.']));
+    h += section('Les bilans', liste(['Toutes les 2 semaines : régularité, performances, ressenti et évolution de ton poids (suivi hors de l\'appli).', 'Toutes les 8 semaines : bilan complet (volume, exercices, calories, priorités).', 'Jamais de changement à partir d\'un seul indicateur ou d\'un seul bilan.']));
+    h += section('Tes données', '<p>Tout reste dans ce téléphone : rien n\'est envoyé ailleurs. Sauvegarde ton fichier à chaque bilan (Réglages). Si tu supprimes l\'icône de l\'écran d\'accueil, considère que tes données sont perdues : seule ta sauvegarde permet de les retrouver.</p>');
+    return h;
+  }
+
+  // ---------- Écran : historique et détail ----------
+  function vueHistorique(etat, now) {
+    let h = entete({ titre: 'Historique', sous: pluriel(etat.seances.length, 'séance') + ' enregistrée' + (etat.seances.length > 1 ? 's' : '') });
+    if (!etat.seances.length) return h + '<section class="carte"><p>Aucune séance pour l\'instant. Ta première séance apparaîtra ici.</p></section>';
+    let moisCourant = '';
+    etat.seances.slice().reverse().forEach(function (s) {
+      const mois = cap(FMT.mois.format(s.debut));
+      if (mois !== moisCourant) { if (moisCourant) h += '</section>'; h += titreSection(esc(mois)) + '<section class="carte groupe">'; moisCourant = mois; }
+      h += ligneHist(s, true);
+    });
+    return h + '</section>';
+  }
+
+  function vueDetail(etat, now) {
+    const s = etat.seances.find(function (x) { return x.id === etat.params.id; });
+    if (!s) return vueHistorique(etat, now);
+    const edition = !!etat.params.edition;
+    let h = entete({ retour: 'historique', titre: titreSeance(s),
+      sous: esc(cap(FMT.jour.format(s.debut))) + ' · ' + FMT.heure.format(s.debut) + (minutesSeance(s) ? ' · ' + minutesSeance(s) + ' min' : '') });
+    const infos = [];
+    if (s.reprise) infos.push(esc(s.reprise.etiquette));
+    if (s.calibration) infos.push('Calibration');
+    if (s.semaineBloc) infos.push('Bloc ' + (s.bloc || 1) + ' · semaine ' + s.semaineBloc);
+    if (infos.length) h += '<p class="infos-seance">' + infos.join(' · ') + '</p>';
+    (s.exos || []).forEach(function (e, exi) {
+      if (!e.series.length) return;
+      const ids = {};
+      e.series.forEach(function (x) { ids[x.exId] = true; });
+      h += '<section class="carte groupe"><h3 class="groupe-titre">' + esc(Object.keys(ids).map(nomEx).join(' / ')) + '</h3><ol class="series">';
+      e.series.forEach(function (x, si) {
+        if (edition) {
+          const u = L.unite(x.exId);
+          const champ = function (c, v, lab) { return '<label class="mini-champ"><span>' + lab + '</span><input data-corriger data-id="' + esc(s.id) + '" data-ex="' + exi + '" data-si="' + si + '" data-champ="' + c + '" inputmode="decimal" value="' + (v == null ? '' : esc(nb(v))) + '"></label>'; };
+          h += '<li class="serie edition-hist"><span class="num-serie">' + (si + 1) + '</span><div class="mini-champs">' +
+            ((u === 'kg' || u === 'aide') ? champ('kg', x.kg, u === 'aide' ? 'aide kg' : 'kg') : '') +
+            (u === 'sec' ? champ('sec', x.sec, 's') : champ('reps', x.reps, 'reps')) +
+            (x.rir != null ? champ('rir', x.rir, 'RIR') : '') + '</div></li>';
+        } else {
+          h += '<li class="serie faite"><span class="num-serie">' + (si + 1) + '</span><span class="serie-val">' + esc(valeurSet(x)) + '</span>' +
+            (x.rir != null && !x.verite ? '<span class="serie-rir">RIR ' + x.rir + '</span>' : '') + '</li>';
+        }
+      });
+      h += '</ol></section>';
+    });
+    if (s.cardio) h += '<section class="carte"><h3>Cardio</h3><p>' + (s.cardio.type === 'fractionne' ? 'Fractionné' : 'Modéré') + ' · ' + s.cardio.minutes + ' min</p></section>';
+    if (s.note) h += '<section class="carte"><h3>Note</h3><p>' + esc(s.note) + '</p></section>';
+    if (s.type !== 'CARDIO') h += edition ? '<button class="btn-principal" data-a="detail-fin-edition">Terminer la correction</button>' : '<button class="btn-secondaire" data-a="detail-edition">Corriger des valeurs</button>';
+    h += '<button class="btn-lien danger centre" data-a="supprimer-seance" data-id="' + esc(s.id) + '">Supprimer cette séance</button>';
+    return h;
+  }
+
+  // ---------- Écran : progrès et bilan ----------
+  function courbe(points) {
+    const w = 300, hh = 84, pad = 6;
+    const vals = points.map(function (p) { return p.e1rm; });
+    const min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+    const xs = function (i) { return points.length === 1 ? w / 2 : pad + i * (w - 2 * pad) / (points.length - 1); };
+    const ys = function (v) { return max - min < 1e-9 ? hh / 2 : hh - pad - (v - min) * (hh - 2 * pad) / (max - min); };
+    const pts = points.map(function (p, i) { return xs(i).toFixed(1) + ',' + ys(p.e1rm).toFixed(1); });
+    const last = points.length - 1;
+    const aire = points.length > 1 ? '<polygon points="' + xs(0).toFixed(1) + ',' + hh + ' ' + pts.join(' ') + ' ' + xs(last).toFixed(1) + ',' + hh + '" fill="currentColor" fill-opacity="0.12" stroke="none"/>' : '';
+    return '<svg class="courbe" viewBox="0 0 ' + w + ' ' + hh + '" preserveAspectRatio="none" role="img" aria-label="Évolution du 1RM estimé">' + aire +
+      '<polyline points="' + pts.join(' ') + '" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>' +
+      '<div class="courbe-point" style="left:' + (100 * xs(last) / w).toFixed(1) + '%;top:' + (100 * ys(points[last].e1rm) / hh).toFixed(1) + '%"></div>';
+  }
+
+  function vueProgres(etat, now) {
+    let h = entete({ titre: 'Progrès', sous: 'Tes 5 exercices repères' });
+    P.reperes.forEach(function (id) {
+      const pts = L.courbeRepere(etat.seances, id);
+      h += '<section class="carte repere"><h3>' + nomAvecEtoile(nomEx(id), true) + '</h3>';
+      if (!pts.length) { h += '<p class="sous">Pas encore de données.</p></section>'; return; }
+      const der = pts[pts.length - 1];
+      const best = pts.reduce(function (m, p) { return p.e1rm > m.e1rm ? p : m; });
+      const evo = pts.length > 1 ? (der.e1rm / pts[0].e1rm - 1) : null;
+      h += '<p class="evolution' + (evo == null ? '' : (evo >= 0 ? ' hausse' : ' baisse')) + '"><strong>' + (evo == null ? '—' : (evo >= 0 ? '+' : '') + nb(evo * 100, 1) + ' %') + '</strong><span>depuis le début</span></p>' +
+        '<div class="courbe-zone">' + courbe(pts.slice(-12)) + '</div>' +
+        '<div class="chiffres petits">' + chiffre('Dernière', nb(der.kg) + ' kg × ' + der.reps) + chiffre('Meilleure', nb(best.kg) + ' kg × ' + best.reps) + '</div>';
+      const coach = L.noteCoach(etat.seances, id);
+      if (coach) h += '<p class="note-coach">' + ICO.progres + '<span>' + esc(coach.texte) + '</span></p>';
+      h += '</section>';
+    });
+    const tv = L.testsVerite(etat.seances);
+    h += titreSection('Précision de ton RIR') + '<section class="carte">';
+    if (!tv.length) h += '<p class="sous">Le test de vérité est proposé une fois par séance. Tes résultats apparaîtront ici.</p>';
+    else {
+      const m = L.moyenne(tv.map(function (t) { return t.ecart; }));
+      const txt = Math.abs(m) < 0.5 ? 'Tes annonces sont justes, à moins d\'une rep près en moyenne.' :
+        (m > 0 ? 'En moyenne, il te restait ' + nb(m, 1) + ' rep de plus que ce que tu annonçais : tu peux pousser un peu plus.' : 'En moyenne, il te restait ' + nb(-m, 1) + ' rep de moins que ce que tu annonçais : garde un peu plus de marge.');
+      h += '<p>' + txt + '</p><p class="sous">' + pluriel(tv.length, 'test') + '. Dernier : annoncé ' + tv[tv.length - 1].annonce + ', fait +' + tv[tv.length - 1].plus + '.</p>';
+    }
+    h += '</section><button class="carte ligne-nav" data-a="aller" data-v="bilan"><span class="pastille-ico">' + ICO.progres + '</span><span class="ligne-txt"><strong>Bilan des 2 dernières semaines</strong><span>Régularité, volume, exercices repères</span></span>' + ICO.chevron + '</button>';
+    return h;
+  }
+
+  function vueBilan(etat, now) {
+    const debut = now - 14 * L.JOUR;
+    const b = L.bilan(etat.seances, debut, now);
+    let h = entete({ retour: 'progres', titre: 'Bilan des 2 semaines', sous: 'Du ' + FMT.date.format(debut) + ' au ' + FMT.date.format(now) });
+    const types = ['A', 'B', 'C', 'BONUS'].filter(function (t) { return b.parType[t]; }).map(function (t) { return (t === 'BONUS' ? 'bonus' : t) + ' × ' + b.parType[t]; });
+    const modes = ['express', 'allegee'].filter(function (m) { return b.parMode[m]; }).map(function (m) { return libelleMode(m).toLowerCase() + ' × ' + b.parMode[m]; });
+    h += titreSection('Régularité') + '<section class="carte"><div class="chiffres">' + chiffre('Séances', b.nbSeances) + chiffre('Par semaine', nb(b.parSemaine, 1)) +
+      chiffre('Durée moy.', b.dureeMoyenne ? Math.round(b.dureeMoyenne) : '—', b.dureeMoyenne ? 'min' : '') + '</div>' +
+      (types.length ? '<p class="sous">' + types.join(' · ') + (modes.length ? ' · dont ' + modes.join(', ') : '') + '</p>' : '') +
+      '<p class="sous">Cardio : ' + (b.cardio.nb ? pluriel(b.cardio.nb, 'séance') + ', ' + b.cardio.minutes + ' min' : 'aucun') + '</p></section>';
+    h += titreSection('Volume par muscle') + '<section class="carte"><table class="tableau"><thead><tr><th>Muscle</th><th>Séries / sem.</th><th>Repère (3 séances)</th></tr></thead><tbody>' +
+      b.volume.map(function (v) { return '<tr class="' + (v.sousMinimum ? 'bas' : '') + '"><td>' + esc(v.nom) + '</td><td>' + nb(v.parSemaine, 1) + '</td><td>' + v.repere3 + '</td></tr>'; }).join('') +
+      '</tbody></table><p class="petit">En orange : sous le minimum de 4 séries par semaine.</p></section>';
+    h += titreSection('Exercices repères') + '<section class="carte"><table class="tableau"><thead><tr><th>Exercice</th><th>Meilleure série</th><th>Évolution</th></tr></thead><tbody>' +
+      b.reperes.map(function (r) {
+        return '<tr><td>' + esc(r.nom) + '</td><td>' + (r.actuel ? nb(r.actuel.kg) + ' kg × ' + r.actuel.reps : '—') + '</td><td>' + (r.evolution == null ? '—' : (r.evolution >= 0 ? '+' : '') + nb(r.evolution * 100, 1) + ' %') + '</td></tr>';
+      }).join('') + '</tbody></table><p class="petit">Évolution du 1RM estimé par rapport aux 2 semaines précédentes.</p></section>';
+    h += titreSection('Précision du RIR') + '<section class="carte"><p>' + (b.verite.nb ? pluriel(b.verite.nb, 'test') + ' · écart moyen ' + (b.verite.ecartMoyen >= 0 ? '+' : '') + nb(b.verite.ecartMoyen, 1) + ' rep' : 'Aucun test de vérité sur la période.') + '</p></section>';
+    h += titreSection('Hors de l\'appli') + '<section class="carte"><p>Compare ta moyenne de poids sur 7 jours avec celle d\'il y a 2 semaines. Les règles d\'ajustement des calories sont dans ton document de référence. Ne change rien à partir d\'un seul bilan.</p></section>';
+    h += '<button class="btn-principal" data-a="bilan-fait">Marquer le bilan comme fait</button><button class="btn-secondaire" data-a="exporter-json">Sauvegarder mes données</button>';
+    return h;
+  }
+
+  // ---------- Écran : réglages ----------
+  function vueReglages(etat, now) {
+    const kv = etat.kv, c = etat.calc;
+    let h = entete({ retour: 'aujourdhui', titre: 'Réglages' });
+    h += titreSection('Pendant la séance') + '<section class="carte groupe">' +
+      '<div class="ligne"><span class="ligne-txt">Bip de fin de repos</span>' + interrupteur(kv.reglages.son, 'reglage', 'data-k="son"', 'Bip de fin de repos') + '</div>' +
+      '<div class="ligne"><span class="ligne-txt">Garder l\'écran allumé</span>' + interrupteur(kv.reglages.ecran, 'reglage', 'data-k="ecran"', 'Garder l\'écran allumé') + '</div></section>' +
+      '<p class="pied">L\'écran allumé fonctionne à partir d\'iOS 18.4. Écran verrouillé, le minuteur reste juste mais ne peut pas sonner.</p>';
+    const stockage = 'Stockage ' + (etat.stockage === 'idb' ? 'local' : (etat.stockage === 'local' ? 'local (mode simple)' : (etat.stockage === 'demo' ? 'de démonstration (rien n\'est enregistré)' : 'temporaire'))) +
+      (etat.persistant === true ? ', protégé contre le nettoyage automatique.' : (etat.persistant === false ? ', non protégé : sauvegarde régulièrement.' : '.'));
+    h += titreSection('Tes données') + '<section class="carte groupe">' +
+      '<div class="ligne"><span class="ligne-txt">Séances dans ce téléphone</span><span class="ligne-droite">' + etat.seances.length + '</span></div>' +
+      '<div class="ligne"><span class="ligne-txt">Dernière sauvegarde</span><span class="ligne-droite">' + (kv.derniereSauvegarde ? esc(FMT.court.format(kv.derniereSauvegarde)) : 'Aucune') + '</span></div>' +
+      '<button class="ligne action" data-a="exporter-json">Sauvegarder (fichier complet)</button>' +
+      '<button class="ligne action" data-a="exporter-csv">Exporter mes séances (tableur)</button>' +
+      '<button class="ligne action" data-a="importer">Restaurer depuis une sauvegarde</button>' +
+      '<input type="file" accept="application/json,.json" data-import class="cache" aria-label="Fichier de sauvegarde"></section>' +
+      '<p class="pied">' + stockage + '</p>';
+    h += titreSection('Reprise') + '<section class="carte groupe"><div class="ligne"><span class="ligne-txt">J\'ai été malade : prochaine séance en reprise prudente</span>' + interrupteur(!!kv.malade, 'malade', '', 'Reprise prudente') + '</div></section>';
+    h += titreSection('Bloc') + '<section class="carte groupe">' +
+      '<div class="ligne"><span class="ligne-txt">Bloc ' + c.bloc.num + ' · semaine ' + Math.min(c.bloc.semaine, P.semaines) + '/' + P.semaines + '</span><span class="ligne-droite">' + (kv.blocDebut ? 'commencé le ' + FMT.date.format(kv.blocDebut) : 'démarre à ta prochaine séance') + '</span></div>' +
+      '<button class="ligne action" data-a="nouveau-bloc">Commencer un nouveau bloc</button></section>';
+    h += titreSection('À propos') + '<section class="carte groupe"><div class="ligne"><span class="ligne-txt">Forge ' + esc(etat.version) + '</span><span class="ligne-droite">programme du ' + esc(P.version) + '</span></div></section>' +
+      '<p class="pied">Tes données restent dans ce téléphone.</p>';
+    h += '<section class="carte groupe espace"><button class="ligne action danger" data-a="effacer-tout">Effacer toutes les données</button></section>';
+    return h;
+  }
+
+  // ---------- Feuilles (panneaux) ----------
+  function teteFeuille(titre) {
+    return '<div class="poignee" aria-hidden="true"></div><div class="feuille-tete"><h2>' + titre + '</h2><button class="bouton-rond petit" data-a="fermer-feuille" aria-label="Fermer">' + ICO.fermer + '</button></div>';
+  }
+  function feuillePlan(etat) {
+    const ec = etat.kv.enCours;
+    if (!ec || !ec.slots) return '';
+    const p = L.positionCourante(ec);
+    let h = '<div class="voile" data-a="fermer-feuille"></div><div class="feuille" role="dialog" aria-label="Plan de la séance">' + teteFeuille('Plan de la séance') + '<ol class="carte groupe plan-liste">';
+    ec.slots.forEach(function (s, i) {
+      const faites = s.exs.reduce(function (t, e) { return t + e.series.length; }, 0);
+      const total = s.nbSeries * s.exs.length;
+      const noms = s.exs.map(function (e) { return nomEx(e.actuel); }).join(' + ');
+      const actuel = p && p.slot === i;
+      const fini = !s.saute && faites >= total;
+      h += '<li><button class="ligne-choix' + (actuel ? ' actuel' : '') + (s.saute ? ' saute' : '') + '" data-a="' + (s.saute ? 'reprendre-slot' : 'aller-slot') + '" data-i="' + i + '">' +
+        '<span class="num-serie' + (actuel ? ' actif' : (fini ? ' ok' : '')) + '">' + (fini ? ICO.coche : (i + 1)) + '</span><span class="ligne-txt"><strong>' + esc(noms) + '</strong><span>' +
+        (s.saute ? 'sauté · toucher pour le reprendre' : (actuel ? 'En cours · ' : '') + faites + '/' + total + ' séries') + '</span></span></button></li>';
+    });
+    h += '</ol><section class="carte groupe"><button class="ligne action danger" data-a="abandonner">Abandonner la séance</button></section></div>';
+    return h;
+  }
+
+  function feuilleChoix(etat) {
+    const d = etat.calc.durees;
+    let h = '<div class="voile" data-a="fermer-feuille"></div><div class="feuille" role="dialog" aria-label="Choisir une séance">' + teteFeuille('Choisir une séance') + '<div class="carte groupe">';
+    ['A', 'B', 'C', 'BONUS'].forEach(function (t) {
+      h += '<button class="ligne-choix" data-a="demarrer" data-t="' + t + '" data-m="normal">' + badgeType(t) + '<span class="ligne-txt"><strong>' + libelleType(t) + '</strong><span>' + esc(P.seances[t].titre) + ' · ≈ ' + Math.round(d[t].normal.minutes) + ' min</span></span>' + ICO.chevron + '</button>';
+    });
+    h += '</div>' + titreSection('Cardio seul') + '<div class="carte groupe">' +
+      '<button class="ligne-choix" data-a="cardio-seul" data-type="modere" data-min="20">' + badgeType('CARDIO') + '<span class="ligne-txt"><strong>Modéré · 20 min</strong><span>Vélo, elliptique ou marche inclinée</span></span>' + ICO.chevron + '</button>' +
+      '<button class="ligne-choix" data-a="cardio-seul" data-type="modere" data-min="30">' + badgeType('CARDIO') + '<span class="ligne-txt"><strong>Modéré · 30 min</strong><span>Vélo, elliptique ou marche inclinée</span></span>' + ICO.chevron + '</button>' +
+      '<button class="ligne-choix" data-a="cardio-seul" data-type="fractionne">' + badgeType('CARDIO') + '<span class="ligne-txt"><strong>Fractionné guidé · 15 min</strong><span>5 × (30 s rapide / 1 min 30 facile)</span></span>' + ICO.chevron + '</button></div></div>';
+    return h;
+  }
+
+  function barreOnglets(etat) {
+    const v = etat.vue;
+    const actif = function (n) { return v === n || (n === 'historique' && v === 'detail') || (n === 'progres' && v === 'bilan'); };
+    const b = function (n, label) { return '<button data-a="aller" data-v="' + n + '" class="' + (actif(n) ? 'actif' : '') + '"' + (actif(n) ? ' aria-current="page"' : '') + '>' + ICO[n] + '<span>' + label + '</span></button>'; };
+    return '<nav class="onglets" aria-label="Navigation">' + b('aujourdhui', 'Aujourd\'hui') + b('programme', 'Programme') + b('historique', 'Historique') + b('progres', 'Progrès') + '</nav>';
+  }
+
+  function rendre(etat, now) {
+    let corps;
+    switch (etat.vue) {
+      case 'seance': corps = vueSeance(etat, now); break;
+      case 'fin': corps = vueFin(etat, now); break;
+      case 'cardio': corps = vueCardio(etat, now); break;
+      case 'programme': corps = vueProgramme(etat, now); break;
+      case 'historique': corps = vueHistorique(etat, now); break;
+      case 'detail': corps = vueDetail(etat, now); break;
+      case 'progres': corps = vueProgres(etat, now); break;
+      case 'bilan': corps = vueBilan(etat, now); break;
+      case 'reglages': corps = vueReglages(etat, now); break;
+      default: corps = vueAujourdhui(etat, now);
+    }
+    const plein = etat.vue === 'seance' || etat.vue === 'fin' || etat.vue === 'cardio';
+    let f = '';
+    if (etat.feuille === 'plan') f = feuillePlan(etat);
+    else if (etat.feuille === 'choix') f = feuilleChoix(etat);
+    return '<main class="ecran' + (plein ? ' plein' : '') + (etat.vue === 'seance' ? ' avec-barre' : '') + '">' + corps + '</main>' +
+      (plein ? '' : '<div class="fondu-bas" aria-hidden="true"></div>' + barreOnglets(etat)) + f +
+      (etat.toast ? '<div class="toast" role="status">' + esc(etat.toast.texte) + '</div>' : '');
+  }
+
+  const V = { rendre: rendre, mmss: mmss, esc: esc, nb: nb, ecouleMinuteur: ecouleMinuteur, phaseDe: phaseDe, TOTAL_FRACTIONNE: TOTAL_FRACTIONNE };
+  if (typeof module !== 'undefined' && module.exports) module.exports = V;
+  else racine.ForgeVues = V;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* Forge — données de démonstration (aperçu ?demo=1 et tests). Jamais enregistrées. */
+(function (racine) {
+  'use strict';
+  const L = (typeof module !== 'undefined' && module.exports) ? require('./logique.js') : racine.ForgeLogique;
+
+  function genererDemo(now) {
+    let graine = 42;
+    const alea = function () { graine = (graine * 1103515245 + 12345) % 2147483648; return graine / 2147483648; };
+    const seances = [];
+    const jours = [-24, -22, -20, -17, -15, -13, -10, -8, -6, -3, -1];
+    const modes = ['normal', 'normal', 'normal', 'express', 'normal', 'normal', 'allegee', 'normal', 'normal', 'normal', 'express'];
+    const debutBloc = L.debutJour(now + jours[0] * L.JOUR) + 18 * 3600e3;
+    jours.forEach(function (j, n) {
+      const debut = L.debutJour(now + j * L.JOUR) + (18 + (n % 3)) * 3600e3;
+      const type = L.prochainType(seances);
+      const mode = modes[n];
+      const semaine = Math.floor((L.debutJour(debut) - L.debutJour(debutBloc)) / (7 * L.JOUR)) + 1;
+      const calibration = semaine <= 2;
+      const slots = L.construirePlan(type, mode, null, {});
+      const verite = L.positionVerite(type, slots);
+      let t = debut + 8 * 60000;
+      const enCours = { slots: slots };
+      slots.forEach(function (s, i) {
+        for (let k = 0; k < s.nbSeries; k++) {
+          s.exs.forEach(function (e, jx) {
+            const sug = L.suggestion(e.actuel, e.base, k, { seances: seances, enCours: enCours, prefs: {}, calibration: calibration, reprise: null });
+            const pr = L.prescription(e.base, e.actuel);
+            const u = pr.unite;
+            const set = { exId: e.actuel, t: t };
+            if (u === 'kg' || u === 'aide') set.kg = sug.kg != null ? sug.kg : (L.ex(e.actuel).trouver || 20);
+            const bonus = alea() < 0.7 ? 2 : 1;
+            const v = Math.min(pr.reps[1], sug.val + bonus);
+            if (u === 'sec') set.sec = v; else set.reps = v;
+            if (k === s.nbSeries - 1) {
+              set.rir = calibration ? 3 : 2;
+              if (verite && verite.slot === i && verite.ex === jx) { set.verite = { annonce: 2, plus: 2 + (alea() < 0.6 ? 1 : 0) }; set.rir = 2; }
+            }
+            e.series.push(set);
+            t += 45000;
+          });
+          t += s.repos * 1000;
+        }
+        t += 60000;
+      });
+      const fin = t + 3 * 60000;
+      const rec = { id: 'demo' + n, type: type, mode: mode, debut: debut, fin: fin, bloc: 1, semaineBloc: semaine, calibration: calibration, reprise: null, exos: [], cardio: null, note: '' };
+      slots.forEach(function (s) { s.exs.forEach(function (e) { rec.exos.push({ base: e.base, slot: s.idx, prevues: s.nbSeries, series: e.series }); }); });
+      if ((type === 'A' || type === 'B') && n % 2 === 0) rec.cardio = { type: 'modere', minutes: 20 };
+      seances.push(rec);
+    });
+    seances.push({ id: 'demoC', type: 'CARDIO', mode: 'cardio', debut: L.debutJour(now - 12 * L.JOUR) + 12 * 3600e3, fin: L.debutJour(now - 12 * L.JOUR) + 12 * 3600e3 + 15 * 60000, exos: [], cardio: { type: 'fractionne', minutes: 15 }, note: '' });
+    return { seances: L.trier(seances), kv: { blocNum: 1, blocDebut: debutBloc, dernierBilan: null, installMasque: true } };
+  }
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = { genererDemo: genererDemo };
+  else racine.ForgeDemo = { genererDemo: genererDemo };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* Forge — lien avec le navigateur : stockage, affichage, minuteurs, son, écran allumé, mises à jour */
+(function () {
+  'use strict';
+  const L = window.ForgeLogique, V = window.ForgeVues, C = window.ForgeControleur;
+  const VERSION = window.FORGE_VERSION || '';
+  const racine = document.getElementById('app');
+  let ctrl = null;
+  let file = Promise.resolve();
+  let audio = null, verrouEcran = null, swReg = null, derniereVerifMaj = 0;
+  let derniereVue = '', derniereCle = '';
+  let reposSignalePour = null, phaseSignaleeLocale = -1, minuteurNote = null;
+
+  // ---------- Stockage ----------
+  function ouvrirIDB() {
+    return new Promise(function (resolve, reject) {
+      if (!('indexedDB' in window)) { reject(new Error('indexedDB absent')); return; }
+      let req;
+      try { req = indexedDB.open('forge', 1); } catch (e) { reject(e); return; }
+      req.onupgradeneeded = function () {
+        const db = req.result;
+        if (!db.objectStoreNames.contains('seances')) db.createObjectStore('seances', { keyPath: 'id' });
+        if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv', { keyPath: 'k' });
+      };
+      req.onsuccess = function () { resolve(req.result); };
+      req.onerror = function () { reject(req.error); };
+      req.onblocked = function () { reject(new Error('base bloquée')); };
+    });
+  }
+
+  function storeIDB(db) {
+    function tx(nom, mode, fn) {
+      return new Promise(function (resolve, reject) {
+        const t = db.transaction(nom, mode);
+        const r = fn(t.objectStore(nom));
+        t.oncomplete = function () { resolve(r ? r.result : undefined); };
+        t.onerror = function () { reject(t.error); };
+        t.onabort = function () { reject(t.error); };
+      });
+    }
+    return {
+      type: 'idb',
+      chargerTout: async function () {
+        const seances = await tx('seances', 'readonly', function (s) { return s.getAll(); });
+        const lignes = await tx('kv', 'readonly', function (s) { return s.getAll(); });
+        const kv = {};
+        (lignes || []).forEach(function (l) { kv[l.k] = l.v; });
+        return { seances: seances || [], kv: kv };
+      },
+      sauverSeance: function (s) { return tx('seances', 'readwrite', function (st) { return st.put(s); }); },
+      supprimerSeance: function (id) { return tx('seances', 'readwrite', function (st) { return st.delete(id); }); },
+      ecrireKV: function (k, v) { return tx('kv', 'readwrite', function (st) { return st.put({ k: k, v: v }); }); },
+      toutEffacer: async function () {
+        await tx('seances', 'readwrite', function (st) { return st.clear(); });
+        await tx('kv', 'readwrite', function (st) { return st.clear(); });
+      }
+    };
+  }
+
+  function storeLocal() {
+    const CLE = 'forge_donnees';
+    function lire() { try { return JSON.parse(localStorage.getItem(CLE)) || { seances: {}, kv: {} }; } catch (e) { return { seances: {}, kv: {} }; } }
+    function ecrire(d) { localStorage.setItem(CLE, JSON.stringify(d)); }
+    return {
+      type: 'local',
+      chargerTout: async function () { const d = lire(); return { seances: Object.keys(d.seances).map(function (k) { return d.seances[k]; }), kv: d.kv }; },
+      sauverSeance: async function (s) { const d = lire(); d.seances[s.id] = s; ecrire(d); },
+      supprimerSeance: async function (id) { const d = lire(); delete d.seances[id]; ecrire(d); },
+      ecrireKV: async function (k, v) { const d = lire(); d.kv[k] = v; ecrire(d); },
+      toutEffacer: async function () { localStorage.removeItem(CLE); }
+    };
+  }
+
+  async function creerStore() {
+    try { return storeIDB(await ouvrirIDB()); } catch (e) { /* on tente le mode simple */ }
+    try { localStorage.setItem('forge_test', '1'); localStorage.removeItem('forge_test'); return storeLocal(); } catch (e) { /* rien */ }
+    return C.storeMemoire();
+  }
+
+  // ---------- Affichage ----------
+  function afficher() {
+    const now = Date.now();
+    ctrl.preparer(now);
+    racine.innerHTML = V.rendre(ctrl.etat, now);
+    const ec = ctrl.etat.kv.enCours;
+    const cle = ec && ec.brouillon ? ec.brouillon.cle : '';
+    if (ctrl.etat.vue !== derniereVue) { window.scrollTo(0, 0); derniereVue = ctrl.etat.vue; }
+    else if (cle && cle !== derniereCle) {
+      const el = racine.querySelector('.serie.courante');
+      if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+    derniereCle = cle;
+    battement();
+  }
+
+  function enfile(fn, sansRendu) {
+    file = file.then(fn).then(function () { if (!sansRendu) afficher(); }).catch(function (err) {
+      if (window.console) console.error(err);
+      ctrl.toast('Une erreur est survenue. Réessaie.', Date.now());
+      afficher();
+    });
+    return file;
+  }
+
+  // ---------- Son ----------
+  function preparerAudio() {
+    try {
+      if (!audio) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (navigator.audioSession) navigator.audioSession.type = 'ambient';
+        audio = new AC();
+      }
+      if (audio.state === 'suspended') audio.resume();
+    } catch (e) { audio = null; }
+  }
+
+  function bip(n) {
+    if (!ctrl.etat.kv.reglages.son || !audio) return;
+    try {
+      const t0 = audio.currentTime + 0.03;
+      for (let i = 0; i < (n || 2); i++) {
+        const o = audio.createOscillator(), g = audio.createGain();
+        const t = t0 + i * 0.22;
+        o.type = 'sine';
+        o.frequency.value = 880;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.5, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+        o.connect(g);
+        g.connect(audio.destination);
+        o.start(t);
+        o.stop(t + 0.18);
+      }
+    } catch (e) { /* son indisponible */ }
+  }
+
+  function flash() {
+    document.body.classList.add('flash');
+    setTimeout(function () { document.body.classList.remove('flash'); }, 1300);
+  }
+
+  // ---------- Écran allumé ----------
+  function garderEcran() {
+    if (!ctrl.etat.kv.reglages.ecran || !('wakeLock' in navigator) || verrouEcran) return;
+    navigator.wakeLock.request('screen').then(function (s) {
+      verrouEcran = s;
+      s.addEventListener('release', function () { verrouEcran = null; });
+    }).catch(function () { verrouEcran = null; });
+  }
+  function libererEcran() {
+    if (verrouEcran) { verrouEcran.release().catch(function () {}); verrouEcran = null; }
+  }
+
+  // ---------- Battement (minuteurs) ----------
+  function battement() {
+    const now = Date.now();
+    const ec = ctrl && ctrl.etat.kv.enCours;
+    const chrono = racine.querySelector('[data-chrono]');
+    if (chrono && ec) chrono.textContent = V.mmss((now - ec.debut) / 1000);
+    if (ec && ec.reposFin && ctrl.etat.vue === 'seance') {
+      const reste = (ec.reposFin - now) / 1000;
+      const el = racine.querySelector('[data-repos]');
+      if (el) el.textContent = reste > 0 ? V.mmss(reste) : 'C\'est reparti';
+      const pr = racine.querySelector('[data-repos-progres]');
+      if (pr) pr.style.width = Math.max(0, Math.min(100, 100 * (1 - reste / Math.max(1, ec.reposDuree)))) + '%';
+      if (reste <= 0 && !ec.reposSignale && reposSignalePour !== ec.reposFin && document.visibilityState === 'visible') {
+        reposSignalePour = ec.reposFin;
+        if (reste > -3) { bip(2); flash(); }
+        enfile(function () { return ctrl.reposSignale(); });
+      }
+    }
+    if (ec && ec.minuteur && ec.minuteur.debut && ctrl.etat.vue === 'cardio') {
+      const m = ec.minuteur;
+      const sec = V.ecouleMinuteur(m, now);
+      const ph = V.phaseDe(sec);
+      const nom = racine.querySelector('[data-phase-nom]'), reste = racine.querySelector('[data-phase-reste]'), total = racine.querySelector('[data-cardio-total]');
+      if (nom) nom.textContent = ph.phase ? ph.phase.nom : 'Terminé';
+      if (reste) reste.textContent = V.mmss(ph.reste);
+      if (total) total.textContent = V.mmss(sec);
+      if (!m.pauseDepuis) {
+        if (sec >= V.TOTAL_FRACTIONNE) {
+          if (phaseSignaleeLocale !== -2) { phaseSignaleeLocale = -2; bip(3); flash(); libererEcran(); enfile(function () { return ctrl.cardioArreter(Date.now(), true); }); }
+        } else if (ph.index !== m.phaseSignalee && ph.index !== phaseSignaleeLocale) {
+          if (m.phaseSignalee >= 0) { bip(ph.phase && ph.phase.intense ? 3 : 1); flash(); }
+          phaseSignaleeLocale = ph.index;
+          enfile(function () { return ctrl.cardioPhaseSignalee(ph.index); });
+        }
+      }
+    }
+    if (ctrl && ctrl.etat.toast && ctrl.etat.toast.jusqua < now) {
+      ctrl.etat.toast = null;
+      const t = racine.querySelector('.toast');
+      if (t) t.remove();
+    }
+  }
+
+  // ---------- Fichiers ----------
+  function exporter(f) {
+    const blob = new Blob([f.contenu], { type: f.type });
+    try {
+      const fichier = new File([blob], f.nom, { type: f.type });
+      if (navigator.canShare && navigator.share && navigator.canShare({ files: [fichier] })) {
+        return navigator.share({ files: [fichier], title: f.nom }).then(function () { return 'partage'; })
+          .catch(function (e) { return e && e.name === 'AbortError' ? 'annule' : telecharger(blob, f.nom); });
+      }
+    } catch (e) { /* on télécharge */ }
+    return Promise.resolve(telecharger(blob, f.nom));
+  }
+  function telecharger(blob, nom) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = nom; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+    return 'telecharge';
+  }
+
+  // ---------- Actions ----------
+  function confirmer(texte) { return window.confirm(texte); }
+  const ACTIONS = {
+    'aller': function (d) { ctrl.aller(d.v, { id: d.id, onglet: d.o }); },
+    'feuille': function (d) { ctrl.ouvrirFeuille(d.f); },
+    'fermer-feuille': function () { ctrl.fermerFeuille(); },
+    'demarrer': function (d, now) { garderEcran(); return ctrl.demarrer(d.t, d.m, now); },
+    'pas': function (d) { return ctrl.pas(d.champ, Number(d.d)); },
+    'choisir': function (d) { return ctrl.choisir(d.champ, d.v != null ? Number(d.v) : null); },
+    'valider': function (d, now) { return ctrl.valider(now); },
+    'editer': function (d) { return ctrl.editer(Number(d.slot), Number(d.ex), Number(d.serie)); },
+    'annuler-edition': function () { return ctrl.annulerEdition(); },
+    'enregistrer-edition': function () { return ctrl.enregistrerEdition(); },
+    'supprimer-serie': function () { if (confirmer('Supprimer cette série ?')) return ctrl.supprimerSerieEdition(); },
+    'alt': function (d) { return ctrl.alt(Number(d.slot), Number(d.ex)); },
+    'aller-slot': function (d) { return ctrl.allerSlot(Number(d.i)); },
+    'reprendre-slot': function (d) { return ctrl.reprendreSlot(Number(d.i)); },
+    'sauter': function () { if (confirmer('Sauter cet exercice ?')) return ctrl.sauter(); },
+    'repos': function (d, now) { return ctrl.reposAjuster(Number(d.d), now); },
+    'repos-passer': function () { return ctrl.reposPasser(); },
+    'terminer': function (d, now) {
+      if (ctrl.positionCourante() && !confirmer('Il reste des séries à faire. Terminer quand même ?')) return;
+      return ctrl.terminer(now);
+    },
+    'retour-seance': function () { return ctrl.retourSeance(); },
+    'cardio': function (d, now) { if (d.c === 'fractionne') garderEcran(); return ctrl.choisirCardio(d.c, now); },
+    'enregistrer': function (d, now) { libererEcran(); return ctrl.enregistrer(now); },
+    'abandonner': function (d, now) {
+      if (confirmer('Abandonner la séance ? Les séries faites ne seront pas enregistrées.')) { libererEcran(); return ctrl.abandonner(now); }
+    },
+    'cardio-seul': function (d, now) { if (d.type === 'fractionne') garderEcran(); return ctrl.cardioSeul(d.type, Number(d.min), now); },
+    'cardio-demarrer': function (d, now) { garderEcran(); phaseSignaleeLocale = -1; return ctrl.cardioDemarrer(now); },
+    'cardio-pause': function (d, now) { return ctrl.cardioPause(now); },
+    'cardio-arreter': function (d, now) { if (confirmer('Arrêter le fractionné ?')) { libererEcran(); return ctrl.cardioArreter(now, false); } },
+    'reglage': function (d) { return ctrl.basculerReglage(d.k); },
+    'alt-defaut': function (d) { return ctrl.altDefaut(d.b); },
+    'malade': function (d, now) { return ctrl.malade(now); },
+    'nouveau-bloc': function (d, now) { if (confirmer('Commencer un nouveau bloc de 8 semaines ? Il démarrera à ta prochaine séance.')) return ctrl.nouveauBloc(now); },
+    'bilan-fait': function (d, now) { return ctrl.bilanFait(now); },
+    'masquer-install': function () { return ctrl.masquerInstall(); },
+    'supprimer-seance': function (d, now) { if (confirmer('Supprimer définitivement cette séance ?')) return ctrl.supprimerSeance(d.id, now); },
+    'detail-edition': function () { ctrl.etat.params.edition = true; },
+    'detail-fin-edition': function () { ctrl.etat.params.edition = false; },
+    'effacer-tout': function (d, now) {
+      if (confirmer('Effacer toutes tes données ? C\'est définitif.') && confirmer('Vraiment tout effacer ? Pense à sauvegarder avant.')) return ctrl.toutEffacer(now);
+    },
+    'recharger': function () { window.location.reload(); }
+  };
+
+  function surClic(ev) {
+    const el = ev.target.closest('[data-a]');
+    if (!el || !racine.contains(el)) return;
+    const a = el.getAttribute('data-a');
+    const d = Object.assign({}, el.dataset);
+    const now = Date.now();
+    preparerAudio();
+    if (ctrl.etat.kv.enCours) garderEcran();
+    // Partage et choix de fichier : à lancer tout de suite, pendant le geste de l'utilisateur
+    if (a === 'exporter-json' || a === 'exporter-csv') {
+      ev.preventDefault();
+      const f = a === 'exporter-json' ? ctrl.exportJSON(now) : ctrl.exportCSV(now);
+      exporter(f).then(function (r) {
+        if (r !== 'annule' && a === 'exporter-json') enfile(function () { return ctrl.sauvegardeFaite(Date.now()); });
+      });
+      return;
+    }
+    if (a === 'importer') {
+      const input = racine.querySelector('[data-import]');
+      if (input) input.click();
+      return;
+    }
+    const f = ACTIONS[a];
+    if (!f) return;
+    ev.preventDefault();
+    enfile(function () { return f(d, now); });
+  }
+
+  function surChangement(ev) {
+    const t = ev.target;
+    if (t.matches('[data-saisie]')) enfile(function () { return ctrl.saisir(t.getAttribute('data-saisie'), t.value); });
+    else if (t.matches('[data-palier]')) enfile(function () { return ctrl.definirPalier(t.getAttribute('data-palier'), t.value); });
+    else if (t.matches('[data-corriger]')) enfile(function () { return ctrl.corrigerSerie(t.dataset.id, Number(t.dataset.ex), Number(t.dataset.si), t.dataset.champ, t.value); }, true);
+    else if (t.matches('[data-import]')) {
+      const fichier = t.files && t.files[0];
+      if (fichier) {
+        const lecteur = new FileReader();
+        lecteur.onload = function () { enfile(function () { return ctrl.importer(String(lecteur.result || ''), Date.now()); }); };
+        lecteur.readAsText(fichier);
+      }
+      t.value = '';
+    }
+  }
+
+  function surSaisie(ev) {
+    const t = ev.target;
+    if (t.matches('[data-note]')) {
+      clearTimeout(minuteurNote);
+      minuteurNote = setTimeout(function () { enfile(function () { return ctrl.note(t.value); }, true); }, 400);
+    }
+  }
+
+  function surVisibilite() {
+    if (document.visibilityState !== 'visible') return;
+    if (ctrl.etat.kv.enCours) garderEcran();
+    verifierMaj();
+    afficher();
+  }
+
+  // ---------- Mises à jour et installation ----------
+  function verifierMaj() {
+    if (swReg && Date.now() - derniereVerifMaj > 3600e3) { derniereVerifMaj = Date.now(); swReg.update().catch(function () {}); }
+  }
+  function enregistrerSW() {
+    if (!('serviceWorker' in navigator) || window.location.protocol === 'file:') return;
+    const avaitControleur = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (avaitControleur) { ctrl.etat.maj = true; if (!ctrl.etat.kv.enCours) afficher(); }
+    });
+    navigator.serviceWorker.register('sw.js').then(function (reg) { swReg = reg; derniereVerifMaj = Date.now(); }).catch(function () {});
+  }
+  function estAutonome() {
+    return window.navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  }
+  function demanderPersistance() {
+    if (!navigator.storage || !navigator.storage.persist) return;
+    navigator.storage.persisted().then(function (deja) { return deja || navigator.storage.persist(); })
+      .then(function (ok) { ctrl.etat.persistant = !!ok; }).catch(function () {});
+  }
+
+  // ---------- Démarrage ----------
+  async function demarrer() {
+    const demo = /[?&]demo=1/.test(window.location.search);
+    let store;
+    if (demo && window.ForgeDemo) {
+      store = C.storeMemoire();
+      const d = window.ForgeDemo.genererDemo(Date.now());
+      for (let i = 0; i < d.seances.length; i++) await store.sauverSeance(d.seances[i]);
+      const cles = Object.keys(d.kv);
+      for (let i = 0; i < cles.length; i++) await store.ecrireKV(cles[i], d.kv[cles[i]]);
+    } else {
+      store = await creerStore();
+    }
+    ctrl = C.creer(store, VERSION + (demo ? ' (démo)' : ''));
+    await ctrl.init(Date.now());
+    ctrl.etat.autonome = estAutonome() || demo;
+    ctrl.etat.stockage = demo ? 'demo' : store.type;
+    afficher();
+    document.addEventListener('click', surClic);
+    document.addEventListener('change', surChangement);
+    document.addEventListener('input', surSaisie);
+    document.addEventListener('visibilitychange', surVisibilite);
+    setInterval(battement, 250);
+    if (!demo) { enregistrerSW(); demanderPersistance(); }
+  }
+
+  demarrer().catch(function (e) {
+    racine.innerHTML = '<main class="ecran"><section class="carte"><h2>Forge n\'a pas pu démarrer</h2><p>Ferme l\'appli puis rouvre-la. Si le problème continue, restaure ta dernière sauvegarde.</p></section></main>';
+    if (window.console) console.error(e);
+  });
+})();
+
+</script>
+</body>
+</html>
